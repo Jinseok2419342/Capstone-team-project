@@ -1,4 +1,4 @@
-"""Build the JPEE submission file (MS Word) from PAPER_DRAFT_JPEE.md.
+"""Build the JPEE manuscript files (MS Word) from PAPER_DRAFT_JPEE.md.
 
 The Journal of Practical Engineering Education accepts MS Word or HWP in its
 own template: one column, 10 pt, 1.5 line spacing, chapter numbers I./A./1),
@@ -7,6 +7,14 @@ paper again, so this file only has to follow the template.
 
 The official Korean template (template/JPEE_TEMPLATE_KO.docx) is opened and
 its body replaced, so the page setup and base styles are the journal's own.
+
+Two files are written from the same source:
+  * the review version (REFOUND_JPEE_MANUSCRIPT.docx) without the author block,
+    the acknowledgment and the author biographies, as the template requires
+    for blind review;
+  * the final version (REFOUND_JPEE_MANUSCRIPT_FINAL.docx), submitted after
+    acceptance, with all of them.  Text written as ==...== in the source is a
+    value that has not been confirmed yet and is highlighted in yellow.
 """
 from pathlib import Path
 import copy
@@ -15,7 +23,8 @@ import sys
 
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.enum.table import WD_ROW_HEIGHT_RULE
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_COLOR_INDEX
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt
@@ -24,7 +33,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 SOURCE = HERE / 'PAPER_DRAFT_JPEE.md'
 TEMPLATE = HERE / 'template' / 'JPEE_TEMPLATE_KO.docx'
-OUT = HERE.parent / 'REFOUND_JPEE_MANUSCRIPT.docx'
+OUT = HERE.parent / 'REFOUND_JPEE_MANUSCRIPT.docx'               # review version (blind)
+OUT_FINAL = HERE.parent / 'REFOUND_JPEE_MANUSCRIPT_FINAL.docx'   # final version (after acceptance)
+FINAL_ONLY = ('## 저자 정보', '# 감사의 글', '# 저 자 소 개')     # sections left out of the review version
+IDENTIFYING = ('동양미래', 'Dongyang', '장진석', '권기원', '강환수', '장 진 석', 'Jinseok')
+PHOTO_W, PHOTO_H = Mm(27), Mm(30)                                # photo box of the template (76.55 x 85.05 pt)
 KOREAN_FONT = '휴먼명조'       # template: Korean text in Human Myeongjo
 LATIN_FONT = 'Times New Roman'
 BODY_PT = 10
@@ -66,20 +79,31 @@ def add_math(par, expr, size):
             set_fonts(par.add_run(token), size, italic=token.isalpha())
 
 
-def add_text(par, text, size=BODY_PT, bold=None):
-    """Markdown-lite: \\( math \\), *italic*, **bold**."""
+INLINE = re.compile(r'(\\\(.*?\\\)|<sup>.*?</sup>|==.*?==|\*\*.*?\*\*|\*[^*]+\*)')
+
+
+def add_text(par, text, size=BODY_PT, bold=None, italic=None, highlight=False, sup=False):
+    """Markdown-lite: \\( math \\), *italic*, **bold**, <sup>superscript</sup>, ==unconfirmed== (yellow)."""
     text = text.replace('\\*', '*')
-    for part in re.split(r'(\\\(.*?\\\)|\*\*.*?\*\*|\*[^*]+\*)', text):
+    for part in INLINE.split(text):
         if not part:
             continue
         if part.startswith('\\('):
             add_math(par, part[2:-2], size)
-        elif part.startswith('**'):
-            set_fonts(par.add_run(part[2:-2]), size, bold=True)
+        elif part.startswith('<sup>'):
+            add_text(par, part[5:-6], size, bold, italic, highlight, sup=True)
+        elif part.startswith('==') and part.endswith('==') and len(part) > 4:
+            add_text(par, part[2:-2], size, bold, italic, highlight=True, sup=sup)
+        elif part.startswith('**') and part.endswith('**') and len(part) > 4:
+            add_text(par, part[2:-2], size, True, italic, highlight, sup)
         elif part.startswith('*') and part.endswith('*') and len(part) > 2:
-            set_fonts(par.add_run(part[1:-1]), size, bold=bold, italic=True)
+            add_text(par, part[1:-1], size, bold, True, highlight, sup)
         else:
-            set_fonts(par.add_run(part), size, bold=bold)
+            run = set_fonts(par.add_run(part), size, bold=bold, italic=italic)
+            if sup:
+                run.font.superscript = True
+            if highlight:
+                run.font.highlight_color = WD_COLOR_INDEX.YELLOW
     return par
 
 
@@ -111,7 +135,8 @@ def difference_equation():
 
 
 class Builder:
-    def __init__(self):
+    def __init__(self, final=False):
+        self.final = final
         self.doc = Document(str(TEMPLATE))
         body = self.doc.element.body
         for child in list(body):
@@ -155,6 +180,50 @@ class Builder:
         p.paragraph_format.left_indent = Pt(21.3)
         p.paragraph_format.first_line_indent = Pt(-21.3)
         add_text(p, f'[{m[1]}] {m[2]}')
+
+    def authors(self, blocks):
+        """Author names and affiliations (template: line spacing 1.0; names centred, affiliations left)."""
+        aligns = [WD_ALIGN_PARAGRAPH.CENTER, WD_ALIGN_PARAGRAPH.LEFT, WD_ALIGN_PARAGRAPH.CENTER]
+        for k, blk in enumerate(blocks):
+            align = aligns[k] if k < len(aligns) else WD_ALIGN_PARAGRAPH.JUSTIFY
+            if k in (1, 2, 3, len(blocks) - 1):
+                self.blank()
+            self.par(blk, align, spacing=1.0, size=BODY_PT if k != len(blocks) - 1 else 9)
+        self.blank()
+
+    def biography(self, block):
+        """One author: photo box on the left, name line and career lines on the right (template layout)."""
+        lines = [line.rstrip() for line in block.splitlines() if line.strip()]
+        gap = Mm(5)
+        widths = [PHOTO_W, gap, self.text_width - PHOTO_W - gap]
+        table = self.doc.add_table(rows=1, cols=3)
+        table.autofit = False
+        row = table.rows[0]
+        row.height, row.height_rule = PHOTO_H, WD_ROW_HEIGHT_RULE.AT_LEAST
+        row._tr.get_or_add_trPr().append(OxmlElement('w:cantSplit'))
+        for j, column in enumerate(table.columns):
+            column.width = widths[j]
+        photo, _, text = row.cells
+        for cell, width in zip(row.cells, widths):
+            cell.width = width
+        photo._tc.get_or_add_tcPr().append(parse_xml(
+            '<w:tcBorders xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+            + ''.join(f'<w:{side} w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
+                      for side in ('top', 'left', 'bottom', 'right'))
+            + '</w:tcBorders>'))
+        photo._tc.get_or_add_tcPr().append(parse_xml(
+            '<w:vAlign xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:val="center"/>'))
+        bp = photo.paragraphs[0]
+        bp.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        set_fonts(bp.add_run('사 진'), 9)
+        for k, line in enumerate(lines):
+            p = text.paragraphs[0] if k == 0 else text.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.LEFT
+            p.paragraph_format.line_spacing = 1.5
+            p.paragraph_format.space_before = p.paragraph_format.space_after = Pt(0)
+            add_text(p, line)
+        self.blank()
+        self.blank()
 
     def captions(self, block, align, keep_last):
         lines = block.splitlines()
@@ -206,24 +275,49 @@ class Builder:
         self.blank()
 
 
-def build():
+def build(final):
     text = SOURCE.read_text(encoding='utf-8')
     blocks = [b.strip() for b in text.split('\n\n') if b.strip()]
     blocks = [x for x in blocks if not x.startswith('> ')]  # editorial notes are not part of the paper
-    b = Builder()
-    info = {'figures': 0, 'tables': 0, 'references': 0}
+    if not final:  # blind review: drop the author block, the acknowledgment and the biographies
+        kept, skipping = [], False
+        for blk in blocks:
+            if blk.startswith('#'):
+                skipping = blk in FINAL_ONLY
+            if not skipping:
+                kept.append(blk)
+        blocks = kept
+    b = Builder(final)
+    info = {'figures': 0, 'tables': 0, 'references': 0, 'biographies': 0}
     i, tail = 0, False
     while i < len(blocks):
         blk = blocks[i]
         i += 1
-        if blk.startswith('# ') and not re.match(r'# ([IVX]+\.|참 고 문 헌|그림과 표)', blk):
+        if blk.startswith('# ') and not re.match(r'# ([IVX]+\.|참 고 문 헌|그림과 표|감사의 글|저 자 소 개)', blk):
             b.blank()
             b.par(blk[2:], WD_ALIGN_PARAGRAPH.CENTER, size=16, bold=True)
             b.blank()
             b.par(blocks[i], WD_ALIGN_PARAGRAPH.CENTER, size=14)   # English title
             i += 1
             b.blank()
-            b.blank()  # author names and affiliations are added only in the final version
+            if not final:
+                b.blank()  # author names and affiliations are added only in the final version
+        elif blk == '## 저자 정보':
+            end = next(k for k in range(i, len(blocks)) if blocks[k].startswith('#'))
+            b.authors(blocks[i:end])
+            i = end
+        elif blk == '# 감사의 글':
+            b.heading1('감사의 글')
+            b.par(blocks[i], indent=10)
+            i += 1
+        elif blk == '# 저 자 소 개':
+            b.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+            b.par('저 자 소 개', WD_ALIGN_PARAGRAPH.LEFT, bold=True)
+            b.blank()
+            tail = 'bios'
+        elif tail == 'bios':
+            b.biography(blk)
+            info['biographies'] += 1
         elif blk == '## 요 약':
             info['abstract_ko'] = blocks[i]
             b.par('요 약', WD_ALIGN_PARAGRAPH.CENTER, bold=True)
@@ -278,10 +372,20 @@ def build():
     b.doc.core_properties.author = ''
     b.doc.core_properties.last_modified_by = ''
     b.doc.core_properties.title = ''
-    b.doc.save(str(OUT))
-    print({'docx': OUT.relative_to(ROOT).as_posix(), 'abstract_ko_chars': len(ko), 'abstract_en_words': len(en.split()),
-           'keywords': info['keywords'], 'figures': info['figures'], 'tables': info['tables'], 'references': info['references']})
+    out = OUT_FINAL if final else OUT
+    b.doc.save(str(out))
+    body = '\n'.join(p.text for p in Document(str(out)).paragraphs)
+    body += '\n'.join(c.text for t in Document(str(out)).tables for r in t.rows for c in r.cells)
+    if final:
+        assert info['biographies'] >= 1 and '감사의 글' in body
+    else:  # nothing that identifies the authors may remain in the blind version
+        found = [w for w in IDENTIFYING if w in body]
+        assert not found and '==' not in body and '감사의 글' not in body, f'review version identifies authors: {found}'
+    print({'docx': out.relative_to(ROOT).as_posix(), 'abstract_ko_chars': len(ko), 'abstract_en_words': len(en.split()),
+           'keywords': info['keywords'], 'figures': info['figures'], 'tables': info['tables'],
+           'references': info['references'], 'biographies': info['biographies']})
 
 
 if __name__ == '__main__':
-    build()
+    build(final=False)
+    build(final=True)

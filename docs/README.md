@@ -7,7 +7,7 @@
 | Pi API 키 교체·Gemini 전환 | [짧은 변경 순서](guides/PI_API_KEY_CHANGE.md) |
 | 현재 Pi 시연 준비 재개 | [Windows 핫스팟 실행·종료](guides/WINDOWS_HOTSPOT_GUIDE.md) → [실기 결과·남은 항목](guides/PI_ACCEPTANCE_CHECKLIST.md) |
 | 새 카드에 처음부터 설치 | [새 SD 시작 안내](guides/FRESH_SD_START.md) |
-| 논문 마무리·투고 | [논문 작업 안내](paper/README.md) → [개정 상태(형식 점검·HWP 이식·투고 전 확인)](paper/REVISION_STATUS.md) |
+| 논문 투고(실천공학교육논문지) | [논문 작업 안내](paper/README.md) → [JPEE 투고 안내(투고 순서·저자 정보·노란 칸)](paper/jpee/README.md) |
 | 최종보고 발표 (10/27 연습, 11/03 발표) | [최종보고 발표 자료](presentation/final/README.md) — 완성된 덱과 원본 |
 | 학교에서 시연 | [시연 준비](presentation/FINAL_DEMO_GUIDE.md) |
 | 다시 실험할 때만 | [실험 안내](paper/EXPERIMENT_GUIDE.md)(10/25 완료, 주의점 포함) |
@@ -20,7 +20,8 @@
 |---|---|
 | **최종보고 발표 자료** (11월 3일 발표, 25장) | [최종 PDF](presentation/REFOUND_PROJECT_FINAL_2026-11-03.pdf) · 편집용 덱 [Re:Found 최종보고](https://claude.ai/artifact/DsBPmugyoDJ7YLKdYD5G9B) · 원본 [presentation/final/](presentation/final/README.md) |
 | 개발 중간보고 최종본 (10월 13일 발표, PDF 28쪽, Canva 제작) | [presentation/REFOUND_PROJECT_MIDTERM_2026-10-13_FINAL.pdf](presentation/REFOUND_PROJECT_MIDTERM_2026-10-13_FINAL.pdf) |
-| 논문 원고 PDF (JDCS 공식 양식 근사, 10쪽, 11/11 공식 양식 반영) | [paper/REFOUND_FULL_MANUSCRIPT.pdf](paper/REFOUND_FULL_MANUSCRIPT.pdf) · [학회 양식 HWP](paper/template/JDCS_TEMPLATE_2026-07.hwp) |
+| **논문 투고 파일 — 실천공학교육논문지(JPEE, 11/29 투고처 확정)** | [심사용 워드(지금 낼 파일)](paper/REFOUND_JPEE_MANUSCRIPT.docx) · [최종본 워드(게재 확정 뒤, 저자·감사의 글·저자 소개 포함)](paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx) |
+| 논문 원고 PDF (JDCS 공식 양식 근사, 10쪽, 예비 원고) | [paper/REFOUND_FULL_MANUSCRIPT.pdf](paper/REFOUND_FULL_MANUSCRIPT.pdf) · [학회 양식 HWP](paper/template/JDCS_TEMPLATE_2026-07.hwp) |
 | 졸업작품집 브로셔 | [PDF](<brochure/2026 졸업작품집_인공지능소프트웨어학과_A_상부상조.pdf>) · [HWP 편집본](<brochure/2026 졸업작품집_인공지능소프트웨어학과_A_상부상조.hwp>) |
 | 9월 논문 전반부 발표 (PDF 캡처 4장) | [presentation/REFOUND_PDF_CAPTURE_BRIEFING.pptx](presentation/REFOUND_PDF_CAPTURE_BRIEFING.pptx) · [원고 4쪽 PDF](paper/briefing/RESEARCH_FRONT_MATTER.pdf) |
 
@@ -52,4 +53,4 @@
 
 ## 현재 진행 상태
 
-**최종보고(11월 3일) 발표 덱은 2026-10-26 완성**됐고, 10월 25일 실험 결과는 [결과 문서](paper/RESULTS_2026-10-25.md)에 정리했습니다. 최종보고 발표는 11월 3일에 끝났습니다. 논문 원고는 2026-11-11에 학회 공식 양식(2026년 7월 수정본)에 맞춰 [10쪽 PDF](paper/REFOUND_FULL_MANUSCRIPT.pdf)로 다시 만들었습니다. 두 번째 투고처인 실천공학교육논문지용 [워드 파일](paper/REFOUND_JPEE_MANUSCRIPT.docx)도 만들었습니다([투고처 비교](paper/jpee/README.md)). 남은 일은 투고처 선택과 투고([개정 상태](paper/REVISION_STATUS.md)), 11월 17일 팀논문, 24일 최종논문 발표입니다. 시연 방식은 **Windows 노트북의 `ReFoundLaptop` 핫스팟 → Pi → 같은 노트북의 SSH 터널**이며, 새 구성의 전원 재인가·무선 단독 부팅 시험은 아직 별도 기록이 없습니다. 다음 세션의 작업(논문 투고·Pi 등)은 사용자가 선택합니다.
+**최종보고(11월 3일) 발표 덱은 2026-10-26 완성**됐고, 10월 25일 실험 결과는 [결과 문서](paper/RESULTS_2026-10-25.md)에 정리했습니다. 최종보고 발표는 11월 3일에 끝났습니다. 논문 원고는 2026-11-11에 학회 공식 양식(2026년 7월 수정본)에 맞춰 [10쪽 PDF](paper/REFOUND_FULL_MANUSCRIPT.pdf)로 다시 만들었습니다. 11월 29일 투고처를 실천공학교육논문지로 정했고, [심사용 워드](paper/REFOUND_JPEE_MANUSCRIPT.docx)와 저자·감사의 글·저자 소개를 넣은 [최종본 워드](paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx)를 만들었습니다. 남은 일은 최종본 노란 칸 확인(교수님)과 투고입니다([JPEE 투고 안내](paper/jpee/README.md)). 시연 방식은 **Windows 노트북의 `ReFoundLaptop` 핫스팟 → Pi → 같은 노트북의 SSH 터널**이며, 새 구성의 전원 재인가·무선 단독 부팅 시험은 아직 별도 기록이 없습니다. 다음 세션의 작업(논문 투고·Pi 등)은 사용자가 선택합니다.

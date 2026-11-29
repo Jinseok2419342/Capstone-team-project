@@ -1,8 +1,24 @@
 # 저사양 엣지 장치와 시각언어모델을 이용한 사건 기반 분실물 관리 시스템의 설계와 구현
 
-> 2026-11-11 실천공학교육논문지(JPEE) 투고용 원고(심사용, 저자 정보 없음). 학회의 투고 규정(2025-03-01)과 국문 워드 양식에 맞췄다: 1단, 장 번호 I.·A.·1), 국문 요약 500자 이내, 영문 요약 200단어 이내, Key Words 5개, 표와 참고문헌은 영문, 그림과 표는 참고문헌 뒤. 숫자는 JDCS 원고와 같고 원본은 [10/25 실험 결과](../RESULTS_2026-10-25.md)다. 제출 파일은 이 원고로 만든 [워드 파일](../REFOUND_JPEE_MANUSCRIPT.docx)이다. **JDCS 원고와 같은 연구이므로 두 학술지 중 한 곳에만 투고한다.**
+> 2026-11-11 실천공학교육논문지(JPEE) 투고용 원고, 11/29 투고처를 JPEE로 확정하고 최종본용 저자 정보·감사의 글·저자 소개를 추가했다. 학회의 투고 규정(2025-03-01)과 국문 워드 양식에 맞췄다: 1단, 장 번호 I.·A.·1), 국문 요약 500자 이내, 영문 요약 200단어 이내, Key Words 5개, 표와 참고문헌은 영문, 그림과 표는 참고문헌 뒤, 저자 소개는 맨 끝. 숫자는 JDCS 원고와 같고 원본은 [10/25 실험 결과](../RESULTS_2026-10-25.md)다.
+
+> 이 원고 하나로 워드 파일 두 개를 만든다. **[심사용](../REFOUND_JPEE_MANUSCRIPT.docx)**(지금 투고할 파일)은 ‘저자 정보’, ‘감사의 글’, ‘저 자 소 개’를 빼고 만들고(양식: “심사논문 제출 시 저자 이름 및 저자 소개는 생략”), **[최종본](../REFOUND_JPEE_MANUSCRIPT_FINAL.docx)**(게재 확정 뒤 낼 파일)은 모두 넣어 만든다. `==…==`로 감싼 곳은 아직 확인하지 않은 값이며 최종본 워드에 노란색으로 표시된다. 저자 표기는 JPEE 18권 3·5호 게재 논문의 형식(소속 번호는 위첨자 숫자, 교신저자는 `*`)을 따랐다.
 
 Design and Implementation of an Event-Based Lost-Item Management System Using a Low-Cost Edge Device and a Vision-Language Model
+
+## 저자 정보
+
+장진석<sup>1</sup>, 권기원<sup>1</sup>, 강환수<sup>2*</sup>
+
+<sup>1</sup>동양미래대학교 인공지능소프트웨어학과, 학부생, <sup>2</sup>동양미래대학교 인공지능소프트웨어학과, ==교수==
+
+Jinseok Jang<sup>1</sup>, ==Giwon Kwon==<sup>1</sup>, ==Hwansoo Kang==<sup>2*</sup>
+
+<sup>1</sup>Undergraduate Student, ==Department of Artificial Intelligence Software==, Dongyang Mirae University, Seoul, Korea
+
+<sup>2</sup>==Professor==, ==Department of Artificial Intelligence Software==, Dongyang Mirae University, Seoul, Korea
+
+<sup>*</sup>Corresponding Author, E-mail: ==교수님 전자우편==
 
 ## 요 약
 
@@ -157,13 +173,17 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 
 향후에는 제거와 등록이 함께 생긴 경우 두 영역을 외부 모델로 비교해 같은 물품의 이동을 복원하고, 얇은 물품을 위해 대비가 높은 바닥판과 적응적 최소 면적을 검토한다. 또한 여러 장소와 평가자로 실험을 확장하여 무변화 조건의 반복 횟수와 장치 온도를 함께 기록하고, 배경 차감 방법과의 비교를 수행할 계획이다.
 
+# 감사의 글
+
+본 연구는 ==2026학년도== 동양미래대학교 ==교내연구지원사업(학술연구)==의 지원을 받아 수행된 연구과제입니다.
+
 # 참 고 문 헌
 
 [1] H. Jeong, H. Yoo, T. You, Y. Kim, and Y. Ahn, “Lost and found registration and inquiry management system for user-dependent interface using automatic image classification and ranking system based on deep learning,” *Convergence Security Journal*, vol. 18, no. 4, pp. 19–25, Oct., 2018.
 
 [2] H. S. Jang, J. Y. Min, J. S. Kim, S. M. Park, J. H. Shin, D. G. Kim, K. M. Do, and G. S. Yoo, “Implementation of a Deep OC-SORT based multi-object tracking and matching algorithm for managing lost items and owners in trains,” *Journal of Korean Institute of Information Technology*, vol. 23, no. 2, pp. 165–176, Feb., 2025.
 
-[3] H. J. Yang and K. S. Choi, “In-vehicle lost item detection using histogram equalization and contour-based filtering,” in *Proceedings of the 2025 KIIT Summer Conference*, pp. 1221–1224, 2025.
+[3] H. J. Yang and K. S. Choi, “In-vehicle lost item detection using histogram equalization and contour-based filtering,” in *Proceedings of the 2025 KIIT Summer Conference*, Jeju: Korea, pp. 1221–1224, 2025.
 
 [4] K. Toyama, J. Krumm, B. Brumitt, and B. Meyers, “Wallflower: Principles and practice of background maintenance,” in *Proceedings of the 7th IEEE International Conference on Computer Vision*, Kerkyra: Greece, pp. 255–261, 1999.
 
@@ -316,3 +336,18 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 | Total delay \(t_a-t_m\) (s) | 17 | 7.82 | 6.97–11.78 |
 | Analysis frame rate (fps) | 2,425 | 6.2 | Mean 6.0, range 3.9–7.1 |
 | Frame processing time (ms) | 2,425 | 97.3 | Mean 106.6, 95th percentile 164.6 |
+
+# 저 자 소 개
+
+**장 진 석 (Jinseok Jang)_==학생회원==**  
+==20XX년 3월== ~ 현재：동양미래대학교 인공지능소프트웨어학과 재학 중  
+<관심분야> ==컴퓨터 비전, 엣지 컴퓨팅, 시각언어모델 응용==
+
+**권 기 원 (==Giwon Kwon==)_==학생회원==**  
+==20XX년 3월== ~ 현재：동양미래대학교 인공지능소프트웨어학과 재학 중  
+<관심분야> ==관심분야==
+
+**강 환 수 (==Hwansoo Kang==)_==정회원==**  
+==20XX년 X월：OO대학교 OO학과 박사==  
+==20XX년 X월== ~ 현재：동양미래대학교 인공지능소프트웨어학과 ==교수==  
+<관심분야> ==관심분야==
