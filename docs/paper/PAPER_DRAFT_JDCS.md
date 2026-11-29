@@ -319,7 +319,7 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 
 [2] H. S. Jang, J. Y. Min, J. S. Kim, S. M. Park, J. H. Shin, D. G. Kim, K. M. Do, and G. S. Yoo, “Implementation of a Deep OC-SORT Based Multi-Object Tracking and Matching Algorithm for Managing Lost Items and Owners in Trains,” Journal of Korean Institute of Information Technology, Vol. 23, No. 2, pp. 165-176, February 2025. https://doi.org/10.14801/jkiit.2025.23.2.165
 
-[3] H. J. Yang and K. S. Choi, “In-Vehicle Lost Item Detection Using Histogram Equalization and Contour-Based Filtering,” in Proceedings of the 2025 KIIT Summer Conference, pp. 1221-1224, June 2025. https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12288829
+[3] H. J. Yang and K. S. Choi, “In-Vehicle Lost Item Detection Using Histogram Equalization and Contour-Based Filtering,” in Proceedings of the 2025 KIIT Summer Conference, Jeju, Korea, pp. 1221-1224, June 2025. https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12288829
 
 [4] K. Toyama, J. Krumm, B. Brumitt, and B. Meyers, “Wallflower: Principles and Practice of Background Maintenance,” in Proceedings of the 7th IEEE International Conference on Computer Vision, Kerkyra, Greece, pp. 255-261, September 1999. https://doi.org/10.1109/ICCV.1999.791228
 
