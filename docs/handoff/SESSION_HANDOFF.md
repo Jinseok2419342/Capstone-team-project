@@ -8,8 +8,8 @@
 - **노란 칸(사용자·교수님 확인 필요):** 권기원·교수님 영문 이름, 교수님 직위·전자우편·약력·관심분야, 학과 영문 이름, 감사의 글의 연도와 사업명(지금은 “2026학년도 … 교내연구지원사업(학술연구)” 예시), 두 학생 입학 연월, 회원 등급, 사진. 목록과 교수님께 보낼 메시지는 [JPEE 안내](../paper/jpee/README.md) 5절, 투고 화면 입력표와 커버레터(이해 상충) 문구는 6절.
 - **참고문헌 [3]:** 학술대회 장소를 메종글래드 제주로 확인해 두 원고에 넣었다(JPEE `Jeju: Korea`, JDCS `Jeju, Korea`). JDCS PDF는 다시 만들어 10쪽 그대로다. 학회 홈페이지 `ki-it.or.kr`은 이 환경에서 직접 열리지 않아 검색 결과에 인용된 학회 공지 문구로 확인했다.
 - **바꾸지 않은 것:** 본문·숫자·표·그림. 심사용 워드는 참고문헌 [3]만 바뀌었다(17쪽).
-- **새 세션 안내:** 사용자가 다음 세션을 “CLAUDE.md 보고 시작하자”로 시작하겠다고 해서 루트 [`CLAUDE.md`](../../CLAUDE.md)를 만들었다. 이 파일은 `AGENTS.md`·`START_HERE.md`로 안내하는 표지다. `AGENTS.md` 2절에 첫 답 예시를, 7절에 JPEE 게재 논문 PDF 받는 법을 넣었다.
-- **Git:** 작업 브랜치 `claude/busy-goodall-j5thdf`에 사용자 계정으로 커밋했다. 사용자 요청으로 [PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)을 통해 `main`에 rebase 반영했다.
+- **새 세션 안내:** 사용자가 다음 세션을 “CLAUDE.md 보고 시작하자”로 시작하겠다고 했다. 처음에는 표지용 `CLAUDE.md`를 따로 두었다가, 사용자 제안으로 **`AGENTS.md`를 [`CLAUDE.md`](../../CLAUDE.md)로 이름을 바꿔 지침 파일을 하나로 합쳤다.** 2절에 첫 답 예시를, 7절에 JPEE 게재 논문 PDF 받는 법을 넣었다. 아래 옛 기록의 `AGENTS.md`는 지금의 `CLAUDE.md`다.
+- **Git:** 작업 브랜치 `claude/busy-goodall-j5thdf`에 사용자 계정으로 커밋했다. 사용자 요청으로 [PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)을 통해 `main`에 rebase 반영했고, 지침 파일 통합은 그 뒤 PR로 이어서 반영했다.
 
 ## 2026-11-11 논문 공식 양식 반영
 

@@ -145,7 +145,7 @@ python docs\paper\jpee\build_jpee_docx.py                                       
 
 워드 파일은 `python-docx`로 만든다(`pip install python-docx`). 한 번 실행하면 심사용과 최종본이 함께 만들어진다. 빌드는 국문 요약이 500자, 영문 요약이 200단어를 넘거나, 주제어가 5개·알파벳순이 아니거나, **심사용 파일에 저자 이름·학교 이름·감사의 글·노란 칸이 남아 있으면** 실패한다. 노란 칸 값을 채우려면 [원고](PAPER_DRAFT_JPEE.md)에서 `==…==`를 확인된 값으로 바꾸고(표시를 없애려면 `==`도 지운다) 다시 실행한다. 미리보기 PDF는 LibreOffice로 변환한 것이라 글꼴이 실제 워드 화면과 다르다.
 
-미리보기 PDF는 Linux에서 다음처럼 만들어 `REFOUND_JPEE_PREVIEW.pdf`(심사용), `REFOUND_JPEE_FINAL_PREVIEW.pdf`(최종본)로 바꿔 저장한다. 한국어 글꼴 설치는 `AGENTS.md` 7절에 있다.
+미리보기 PDF는 Linux에서 다음처럼 만들어 `REFOUND_JPEE_PREVIEW.pdf`(심사용), `REFOUND_JPEE_FINAL_PREVIEW.pdf`(최종본)로 바꿔 저장한다. 한국어 글꼴 설치는 루트 `CLAUDE.md` 7절에 있다.
 
 ```bash
 soffice --headless --convert-to pdf --outdir /tmp/jpee docs/paper/REFOUND_JPEE_MANUSCRIPT.docx docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx

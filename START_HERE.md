@@ -8,7 +8,7 @@
 
 > CLAUDE.md 보고 시작하자.
 
-`CLAUDE.md`는 지침 본문인 `AGENTS.md`와 이 파일로 안내하는 표지입니다. 예전처럼 “AGENT.md, START_HERE.md 읽고 시작하자”라고 해도 같습니다. 그러면 Claude가 지금 상태를 짧게 요약하고 할 일 선택지를 보여 줍니다. 할 일이 정해져 있으면 뒤에 붙이면 바로 시작합니다. 예:
+`CLAUDE.md`는 Claude가 세션을 시작할 때 자동으로 읽는 지침 파일입니다(예전 이름 `AGENTS.md`, 11/29에 하나로 합침). 예전처럼 “AGENT.md, START_HERE.md 읽고 시작하자”라고 해도 같습니다. 그러면 Claude가 지금 상태를 짧게 요약하고 할 일 선택지를 보여 줍니다. 할 일이 정해져 있으면 뒤에 붙이면 바로 시작합니다. 예:
 
 > CLAUDE.md 보고 시작하자. 교수님이 영문 이름이랑 이메일 알려 주셨어. 최종본 노란 칸 채워 줘.
 
@@ -104,7 +104,7 @@ PC 프로젝트의 `.venv`는 9월 22일 사용자가 삭제했습니다. 발표
 
 11월 11일에 논문 폴더에 학회 공식 양식과 규정(`docs/paper/template/`), 두 번째 투고처인 실천공학교육논문지용 원고·워드 파일·양식(`docs/paper/jpee/`, `docs/paper/REFOUND_JPEE_MANUSCRIPT.docx`)을 추가했고, 논문 그림은 jpg 6개(`docs/paper/manuscript/figures/`)로 바꿨습니다(이전 SVG·PNG와 `make_photo_figures.py`는 삭제, 새 생성기는 `make_figures.py`).
 
-`AGENTS.md`에 쌓였던 날짜별 과거 기록은 [`docs/handoff/AGENTS_HISTORY.md`](docs/handoff/AGENTS_HISTORY.md)로 원문 그대로 옮겼습니다(새 세션이 옛 지시를 따르지 않도록). 논문 자리표시자 입력표는 결과를 넣은 뒤 지우고 [원고 숫자 출처표](docs/paper/MANUSCRIPT_NUMBERS.md)로 바꿨습니다.
+지침 파일(당시 이름 `AGENTS.md`)에 쌓였던 날짜별 과거 기록은 [`docs/handoff/AGENTS_HISTORY.md`](docs/handoff/AGENTS_HISTORY.md)로 원문 그대로 옮겼습니다(새 세션이 옛 지시를 따르지 않도록). 논문 자리표시자 입력표는 결과를 넣은 뒤 지우고 [원고 숫자 출처표](docs/paper/MANUSCRIPT_NUMBERS.md)로 바꿨습니다.
 
 최종보고 발표 자료가 완성돼, 발표를 **만드는 데만 쓰던 문서**(최종보고 준비 정리·형식 원문·발표 근거와 캡처 요령·검토자 노트·덱 확인 도구)를 삭제했습니다. 남긴 것은 완성된 덱 원본과 그림(`docs/presentation/final/`), 시연 준비 문서, 실험 결과 문서입니다. 중간보고는 최종 PDF 1개, 9월 논문 전반부 발표는 [PDF 캡처 4장 PPTX](docs/presentation/REFOUND_PDF_CAPTURE_BRIEFING.pptx)가 기준입니다. 삭제한 파일은 Git 이력에서 꺼낼 수 있습니다(최종보고 준비 문서는 `main`의 2026-10-26 정리 커밋 직전, 중간보고 제작 파일은 커밋 `d7cd505`).
 
@@ -124,6 +124,6 @@ PC 프로젝트의 `.venv`는 9월 22일 사용자가 삭제했습니다. 발표
 | `docs/records/` | 날짜별 검증 요약·벤치마크 원장. 평소에는 열 필요 없음 |
 | `docs/project-history/` | 1학기 아이디어·기획·회의록·보고서와 9월 현황보고. 팀 활동 보관 자료이며 현재 설치 설명이 아님 |
 | `data/` | 실제 DB·사진. **Git에 포함되지 않음**(PC·Pi에만 있음). 정리 대상으로 지우지 않음 |
-| `AGENTS.md` | 다음 AI 세션이 자동으로 읽는 지침(현재 상태·시작 순서·규칙·환경). “AGENT.md”라고 불러도 이 파일. 사용자용 설명서는 이 문서 |
+| `CLAUDE.md` | 다음 AI 세션이 자동으로 읽는 지침(현재 상태·시작 순서·규칙·환경). 예전 이름은 `AGENTS.md`. 사용자용 설명서는 이 문서 |
 
 분야별 안내는 [문서 인덱스](docs/README.md), 다음 AI의 누적 기록은 [작업 인계](docs/handoff/SESSION_HANDOFF.md)에 있습니다. 다음 작업이 정해졌다면 “실천공학교육논문지 투고”, “JDCS HWP 이식”, “Pi 시연”처럼 작업 이름을 함께 말하면 됩니다.
