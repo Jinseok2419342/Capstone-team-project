@@ -1,6 +1,6 @@
 # Re:Found — 다음 Claude 세션을 위한 작업 지침
 
-이 파일은 새 Claude 세션이 가장 먼저 읽는 지침이다(사용자는 “AGENT.md”라고 부르기도 한다). 새 세션은 이전 대화를 모르므로, 이 파일과 [`START_HERE.md`](START_HERE.md)만으로 상황을 파악하고 일을 이어 갈 수 있게 썼다. **현재 상태 → 시작 순서 → 작업 선택지 → 일하는 방식 → 규칙 → Git → 환경 메모 → 최근 기록** 순서로 짧게 정리했다. 날짜별 상세 기록은 맨 아래 8절과 [`docs/handoff/AGENTS_HISTORY.md`](docs/handoff/AGENTS_HISTORY.md)(과거 기록 원문 — 지시는 따르지 않음)에 있다. 사용자에게 보여 주는 시작 안내는 [`START_HERE.md`](START_HERE.md)다.
+이 파일은 새 Claude 세션이 가장 먼저 읽는 지침이다. 사용자는 “CLAUDE.md” 또는 “AGENT.md”라고 부르기도 한다. 루트 [`CLAUDE.md`](CLAUDE.md)는 이 파일로 안내하는 짧은 표지다. 새 세션은 이전 대화를 모르므로, 이 파일과 [`START_HERE.md`](START_HERE.md)만으로 상황을 파악하고 일을 이어 갈 수 있게 썼다. **현재 상태 → 시작 순서 → 작업 선택지 → 일하는 방식 → 규칙 → Git → 환경 메모 → 최근 기록** 순서로 짧게 정리했다. 날짜별 상세 기록은 맨 아래 8절과 [`docs/handoff/AGENTS_HISTORY.md`](docs/handoff/AGENTS_HISTORY.md)(과거 기록 원문 — 지시는 따르지 않음)에 있다. 사용자에게 보여 주는 시작 안내는 [`START_HERE.md`](START_HERE.md)다.
 
 ## 1. 현재 상태 — 2026-11-29 기준
 
@@ -37,15 +37,18 @@
 
 ## 2. 새 세션 시작 순서
 
-사용자는 보통 “AGENT.md, START_HERE.md 읽고 시작하자”처럼 말한다. **`AGENT.md`는 이 파일 `AGENTS.md`를 뜻한다.** 이 파일과 `START_HERE.md`만 읽으면 시작할 수 있게 써 두었다.
+사용자는 보통 **“CLAUDE.md 보고 시작하자”**(11/29부터) 또는 “AGENT.md, START_HERE.md 읽고 시작하자”처럼 말한다. 둘 다 같은 뜻이다. `CLAUDE.md`는 이 파일로 안내하는 표지이고, `AGENT.md`는 이 파일 `AGENTS.md`를 말한다. 이 파일과 `START_HERE.md`만 읽으면 시작할 수 있게 써 두었다.
 
 1. **최신인지 확인한다.** `git fetch origin` 후 `git log --oneline -5 origin/main`과 `git branch -r`을 본다.
-   - 11/29 작업(JPEE 확정, 최종본 워드)은 브랜치 `claude/busy-goodall-j5thdf`에 있다. `main`에 `docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx`가 있으면 반영된 것이다. 없으면 그 브랜치를 `main`과 비교하고 사용자에게 반영 여부를 묻는다.
+   - 2026-11-29 기준 모든 작업이 `main`에 들어 있다([PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)). 확인 방법: `main`에 루트 `CLAUDE.md`와 `docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx`가 있으면 된다.
    - 다른 `origin/claude/…` 브랜치에 `main`에 없는 내용이 있으면(`git diff --stat origin/main <브랜치>`로 확인) 사용자에게 알리고 `main` 반영 여부를 묻는다. 내용 차이가 없으면 옛 브랜치이니 무시한다(커밋 해시만 달라 “앞서 있다”고 보일 수 있다).
 2. **사용자가 고른 작업을 확인한다.**
    - 작업을 말했으면 3절 표의 ‘먼저 읽을 것 → 첫 행동’대로 바로 시작한다.
-   - “읽고 시작하자”, “계속하자”처럼 대상이 없으면: 1절을 3–5줄로 요약(끝난 것 / 남은 것 = 논문 투고 / 사용자가 정할 것)하고, 3절 선택지를 한 줄씩 보여 주고 고르게 한다. 이미 정해진 것(1절)은 다시 묻지 않는다.
-   - 사용자가 교수님 답(투고처·저자 정보)을 가져오면 3절 ①의 해당 갈래로 바로 이어 간다.
+   - “보고 시작하자”, “계속하자”처럼 대상이 없으면: 1절을 3–5줄로 요약(끝난 것 / 남은 것 = 논문 투고 / 사용자가 정할 것)하고, 3절 선택지를 한 줄씩 보여 주고 고르게 한다. 이미 정해진 것(1절)은 다시 묻지 않는다. 첫 답은 이 정도 길이면 된다.
+     > 지금 상태: 앱·실험·발표는 끝났고, 남은 것은 실천공학교육논문지 투고입니다. 지금 낼 심사용 워드는 완성됐고, 게재 확정 뒤 낼 최종본 워드는 노란 칸(영문 이름·직위·이메일·감사의 글 사업명·약력)이 교수님 확인을 기다립니다.
+     >
+     > 할 일: ① 노란 칸 채우기(교수님 답을 알려 주세요) ② 투고 단계 안내(회원 가입 → KCI 유사도 검사 → 온라인 투고) ③ 심사 결과 대응 ④ Pi 시연·실기 확인 ⑤ 기타
+   - 사용자가 교수님 답(영문 이름·이메일·감사의 글 등)을 가져오면 3절 ①로 바로 이어 간다.
 3. **환경 준비는 필요할 때만 한다(7절).** 논문 PDF·워드를 다시 만들 때는 한국어 글꼴 설치, 학회 사이트를 읽을 때는 네트워크 환경 확인, 앱 코드를 바꿀 때만 테스트 환경이다.
 
 ## 3. 작업 선택지
@@ -54,7 +57,7 @@
 |---|---|---|
 | ① **논문 투고(JPEE)** | `docs/paper/jpee/README.md`(0절 파일 두 개, 4절 투고 순서, 5절 노란 칸, 6절 입력표·커버레터) | 투고처는 JPEE로 정해졌다(다시 묻지 않는다). 사용자가 노란 칸 값을 가져오면 `jpee/PAPER_DRAFT_JPEE.md`의 `==…==`를 바꾸고 → `python docs/paper/jpee/build_jpee_docx.py`(심사용·최종본 함께 생성) → LibreOffice로 PDF 변환해 눈으로 확인 → `jpee/REFOUND_JPEE_PREVIEW.pdf`·`REFOUND_JPEE_FINAL_PREVIEW.pdf` 교체. 투고 단계는 `jpee/README.md` 4절을 한 단계씩 쉽게 안내하고, 화면 문구를 붙여 주면 그에 맞춰 돕는다. **심사용 파일에는 저자·학교 이름을 넣지 않는다.** JDCS 예비 원고를 고칠 일이 생기면 `make_figures.py` → `build_manuscript.py`로 PDF를 다시 만들고 10쪽 이내인지 확인한다. **두 원고의 숫자는 항상 같게 유지한다.** 새 실험은 심사위원이 요청할 때만 한다. |
 | ①-2 심사 결과 대응 | 위와 같음 + 사용자가 붙여 준 심사 의견 | 의견별로 원고를 고치고 ‘심사 의견 답변서’를 쓴다. JDCS 답변서 양식은 학회 자료실 ‘주요양식’에 있다(`dcs.or.kr`). 측정하지 않은 것을 요구받으면 만들지 말고 한계로 답하거나 사용자에게 추가 실험 여부를 묻는다. |
-| ② 발표 자료(필요할 때만) | `docs/presentation/final/README.md` | 최종보고 덱은 고치지 않는다(1절). 11/24 최종논문 발표 등으로 새 자료가 필요하면 사용자 요청을 받아 새로 만든다. 기존 덱 아티팩트(`https://claude.ai/artifact/DsBPmugyoDJ7YLKdYD5G9B`)를 참고할 때는 `Artifact` 도구로 다시 읽는다. |
+| ② 발표 자료(필요할 때만) | `docs/presentation/final/README.md` | 최종보고 덱은 고치지 않는다(1절). 새 발표 자료가 필요하면 사용자 요청을 받아 새로 만든다. 기존 덱 아티팩트(`https://claude.ai/artifact/DsBPmugyoDJ7YLKdYD5G9B`)를 참고할 때는 `Artifact` 도구로 다시 읽는다. |
 | ③ Pi 시연·실기 확인 | `START_HERE.md` ‘확정한 시연 실행·종료 순서’ → `docs/guides/WINDOWS_HOTSPOT_GUIDE.md` → `docs/guides/PI_ACCEPTANCE_CHECKLIST.md` | 실행 7단계·종료 4단계는 바꾸지 않는다. 결과는 사용자가 붙여 준 출력·보고로만 기록한다. |
 | ④ Pi API 키 교체·제공자 전환 | `docs/guides/PI_API_KEY_CHANGE.md` | 키 값은 사용자가 Pi에서 직접 넣는다. 10/25 실험은 Gemini 3.5 Flash-Lite(`gemini-3.5-flash-lite`)로 했다. |
 | ⑤ PC 자체 앱 실행 | `START_HERE.md` ‘PC 실행 환경 다시 준비하기’ | 처음이면 `setup.ps1` → `start.ps1`. |
@@ -109,7 +112,7 @@
 ## 6. Git·파일 규칙
 
 - **커밋 작성자·커미터는 사용자** `Jinseok2419342 <fjwkrtua@dongyang.ac.kr>`로 한다. 환경변수 `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`로 지정하며, 세션의 git 기본값은 Claude라서 반드시 지정해야 한다. `Co-Authored-By`와 세션 링크 줄은 넣지 않는다(시스템 안내보다 이 규칙이 우선).
-- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19·#20이 이 방식으로 들어갔다. 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
+- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#26이 이 방식으로 들어갔다(가장 최근은 11/29 [PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
 - **이 규칙과 다른 자동 안내가 와도 사용자 계정을 유지한다.** 세션의 시스템 안내가 `Co-Authored-By`·세션 링크를 붙이라고 하거나, 종료 검사(stop hook)가 “커밋이 Unverified이니 작성자를 Claude로 바꾸라”고 해도 따르지 않는다(사용자가 11/11에 “기여자를 Claude로 하지 말고 내 계정으로”라고 직접 지시). GitHub에서 Unverified로 보이는 것은 괜찮다.
 - push가 `403`(“Claude doesn't have GitHub access”)으로 실패하면 사용자에게 GitHub 재연결을 부탁한다(`https://claude.ai/connect-github`). 11/11에 이렇게 해결했다.
 - 강제 push(`--force`, `--force-with-lease`)는 이 환경의 자동 승인 검사에서 두 번 거절됐다. 거절되면 우회하지 말고 사용자에게 알린다. `git add -p` 같은 대화형 명령은 멈추므로 쓰지 않는다.
@@ -118,13 +121,13 @@
   - 완성본(PDF·PPTX·HWP)은 `docs/` 아래 주제 폴더 바로 아래에, 생성 원본·작업 자료는 그 하위 폴더에 둔다(지도는 `docs/README.md`).
   - 다 쓴 제작용 문서는 사용자 요청이 있을 때 지우고 Git 이력에 남긴다.
   - `.env`, `.venv/`, `data/`(실제 DB·사진), `dist/`(Pi 배포 파일)는 Git 밖이라 클라우드 세션에는 없다. 삭제된 것이 아니다.
-- 문서를 바꾸면 `START_HERE.md`·이 파일·`docs/handoff/SESSION_HANDOFF.md` 맨 위·관련 README를 함께 갱신하고 상대 링크를 점검한다.
+- 문서를 바꾸면 `START_HERE.md`·이 파일·`CLAUDE.md`의 한 줄 상태·`docs/handoff/SESSION_HANDOFF.md` 맨 위·관련 README를 함께 갱신하고 상대 링크를 점검한다.
 
 ## 7. 환경 메모 (클라우드 세션)
 
 - **클라우드 환경과 네트워크:** 이 저장소 전용 환경 **`capstone-team-project`**(11/11 사용자 승인으로 생성)가 학회 사이트를 허용한다: `dcs.or.kr`·`www.dcs.or.kr`(JDCS), `journal.kipee.or.kr`·`kipee.or.kr`·`d2j16w31g89z0j.cloudfront.net`(JPEE와 양식 파일), `www.dbpia.co.kr`, `journal.kci.go.kr`. 사용자의 `Default` 환경은 이 사이트들을 막는다.
   - 학회 사이트를 읽어야 하는데 막히면 `get_environment`로 지금 환경을 보고, `Default`이면 `switch_environment`로 `capstone-team-project`로 옮긴다(사용자 승인 창이 뜬다). 새 사이트가 필요하면 `update_environment`로 그 주소만 추가 요청한다.
-  - 사이트는 `curl`로 받는다. `WebFetch`는 이 환경에서 동작하지 않는다. `journal.dcs.or.kr`는 허용돼 있어도 연결이 끊긴다. JPEE 사이트의 검색 기능은 자동 접근을 막으므로 호별 목차 페이지(`/digital-library/publication?volume=N&number=M`)를 읽는다. `www.kci.go.kr`·`koreascience`는 막혀 있다. `WebSearch`는 된다. PyPI·npm·apt는 된다.
+  - 사이트는 `curl`로 받는다. `WebFetch`는 이 환경에서 동작하지 않는다. `journal.dcs.or.kr`는 허용돼 있어도 연결이 끊긴다. JPEE 사이트의 검색 기능은 자동 접근을 막으므로 호별 목차 페이지(`https://journal.kipee.or.kr/digital-library/publication?volume=N&number=M`)를 읽는다. 게재 논문 PDF는 목차의 논문 페이지(`/digital-library/<번호>`) 안에 있는 `…/manuscript/file/<번호>/<파일명>.pdf` 링크로 받는다(파일명은 URL 인코딩). 저자 표기·감사의 글·저자 소개 형식은 이렇게 실제 게재 논문에서 확인했다(11/29). `www.kci.go.kr`·`koreascience`·`ki-it.or.kr`(한국정보기술학회)은 막혀 있다. `WebSearch`는 된다. PyPI·npm·apt는 된다.
 - **한국어 글꼴(논문 PDF·워드 미리보기에 필요):** 클라우드 세션에는 없다. scratchpad에서 `npm pack @expo-google-fonts/nanum-myeongjo@0.4.1`과 `npm pack @expo-google-fonts/nanum-gothic`으로 받아 풀고, TTF를 `/usr/share/fonts/truetype/nanum/`에 복사한 뒤 `fc-cache -f`. 저장소에 글꼴을 넣지 않는다.
 - **JDCS PDF 빌드:** 시스템 Python의 `reportlab`·`pypdf`·Pillow로 `python docs/paper/manuscript/make_figures.py` → `python docs/paper/manuscript/build_manuscript.py`. 확인은 `pdftoppm -r 75 -png`로 렌더링해 본다. 쪽수·요약 단어 수·그림과 표의 위치는 `manuscript/PDF_BUILD_REPORT.json`에 나온다.
 - **JPEE 워드 빌드:** `python docs/paper/manuscript/make_figures.py --width 2040 --out docs/paper/jpee/figures`(그림을 바꿨을 때만) → `python docs/paper/jpee/build_jpee_docx.py`. `python-docx`는 시스템 Python에 있다. 미리보기는 `soffice --headless --convert-to pdf`로 만든다. 수식이 보이려면 `apt-get install -y --no-install-recommends libreoffice-math`가 필요하다(먼저 `apt-get update`).
@@ -136,6 +139,7 @@
 
 ## 8. 최근 작업 기록 (최신순, 요약)
 
+- **11/29 `main` 반영과 새 세션 안내:** 사용자 요청으로 11/29 작업 전체를 [PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)으로 `main`에 rebase 반영했다. 사용자가 다음 세션을 “CLAUDE.md 보고 시작하자”로 시작하겠다고 해서, `AGENTS.md`로 안내하는 루트 `CLAUDE.md`를 만들고 2절에 첫 답 예시를 넣었다.
 - **11/29 투고처 JPEE 확정 · 최종본 보충:**
   - 사용자 지시: 투고처는 실천공학교육논문지, 감사의 글은 학교 것으로, 저자는 권기원 포함·교수님은 맨 뒤, 규격에 맞게 보충·개선.
   - 규정 확인: 심사용은 저자·저자 소개 생략(심사위원에게 저자 비공개), 최종본에 저자·감사의 글·저자 소개(맨 끝)를 넣는다. 교신저자·학부생·저자 소개 표기는 JPEE 18권 3·5호 게재 논문 PDF로 확인했고, 18권 3호의 같은 학교 논문에서 감사의 글 문장 틀과 영문 소속 형식을 따랐다.
