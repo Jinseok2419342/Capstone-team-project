@@ -10,6 +10,7 @@
 - **다음 세션 참고:** 교수님의 JPEE 18권 1호 논문에서 영문 이름 `Hwan Soo Kang`, 영문 소속, 정회원, 약력·관심분야를 찾아 [검토 보고서 7절](../paper/jpee/REVIEW_2026-11-30.md)에 적었다. 노란 칸은 사용자 요청대로 채우지 않았다.
 - **Git:** 브랜치 `claude/gracious-fermat-mt1p09`에 사용자 계정으로 커밋·push했고, 사용자 요청으로 [PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28)을 통해 `main`에 rebase 반영했다.
 - **노란 칸 일부 반영(11/30):** 두 학생 입학 연월 2024년 3월(사용자 답), 교수님 직위 교수(사용자 확인), 교수님 학력·경력·현 직위 시작은 JPEE 18권 1호 저자 소개 그대로(사용자 판단)를 넣고 노란 표시를 지웠다. 남은 칸과 임시값·참고값은 [`START_HERE.md`](../../START_HERE.md) ‘채워야 할 값들’ 표에 번호로 정리했다. 회원 등급은 학회 정관 제5조의 회원 종류(학생회원 = 대학 재학생)다. 원래 브랜치가 머지돼 강제 push가 거절되어 사용자 허락으로 새 브랜치 `claude/gracious-fermat-mt1p09-main`을 써서 [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)로 `main`에 반영했다.
+- **`CLAUDE.md` 최신화(11/30, 마지막):** 다음 세션이 “CLAUDE.md 보고 시작하자”로 바로 시작할 수 있게 고쳤다. 다른 브랜치 확인은 `git cherry origin/main origin/<브랜치>`(`+` = `main`에 없는 커밋)로 바꿨다. 11/30 기준 claude 브랜치 7개는 모두 반영 끝이다. 노란 칸을 채운 뒤 할 일(`START_HERE.md` 표 갱신)과 교수님 메시지 안내 방법을 3절·2절에 넣었고, 8절의 11/30 기록을 하나로 압축했다.
 - **`START_HERE.md` 정리(11/30):** 사용자 요청으로 ‘지금 할 일’만 남겼다. 교수님께 보낼 메시지는 이제 `START_HERE.md`에 있고(JPEE 안내 5절은 링크), 채워야 할 값들은 남은 13칸으로 번호를 다시 매겼다. 시연 절차·PC 실행·폴더 설명은 핫스팟 가이드·README·`docs/README.md`에 있다.
 - **다음 세션의 목표(사용자와 정리):** 교수님 메시지 보내기(사용자) → 교수님 답으로 최종본 노란 칸 채우기 → 투고 안내 → 심사 대응 → 게재 확정 뒤 최종본 제출. 표는 [`START_HERE.md`](../../START_HERE.md) ‘앞으로 할 일’, 교수님께 보낼 메시지는 [`START_HERE.md`](../../START_HERE.md) ‘교수님께 보낼 메시지’.
 
