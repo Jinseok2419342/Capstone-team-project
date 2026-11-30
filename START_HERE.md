@@ -12,7 +12,7 @@
 
 > CLAUDE.md 보고 시작하자. 교수님이 영문 이름이랑 이메일 알려 주셨어. 최종본 노란 칸 채워 줘.
 
-**모든 작업은 `main`에 들어 있습니다(2026-11-30, [PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28)).** 새 세션은 `main`에서 시작하므로 그대로 이어집니다. 앞으로도 세션을 마칠 때 “main에 반영해”라고 하면 다음 세션이 이어받습니다.
+**모든 작업은 `main`에 들어 있습니다(2026-11-30, [PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28)·[PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)).** 새 세션은 `main`에서 시작하므로 그대로 이어집니다. 앞으로도 세션을 마칠 때 “main에 반영해”라고 하면 다음 세션이 이어받습니다.
 
 ## 지금 상태 — 2026-11-30
 
