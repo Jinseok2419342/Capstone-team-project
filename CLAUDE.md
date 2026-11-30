@@ -43,7 +43,7 @@
 사용자는 보통 **“CLAUDE.md 보고 시작하자”**라고 말한다(예전 문구 “AGENT.md, START_HERE.md 읽고 시작하자”도 같은 뜻). 이 파일과 [`START_HERE.md`](START_HERE.md)만 읽으면 시작할 수 있게 써 두었다. 이 파일은 세션에 자동으로 불러와지므로, 사용자용 안내인 `START_HERE.md`를 이어서 읽는다.
 
 1. **최신인지 확인한다.** `git fetch origin` 후 `git log --oneline -5 origin/main`과 `git branch -r`을 본다.
-   - 2026-11-30 기준 모든 작업이 `main`에 들어 있다(마지막은 [PR #30](https://github.com/Jinseok2419342/Capstone-team-project/pull/30)과 그 뒤 이 파일 최신화 PR). 확인 방법: `main`의 `START_HERE.md`에 ‘채워야 할 값들’ 표와 ‘교수님께 보낼 메시지’가 있으면 된다.
+   - 2026-11-30 기준 모든 작업이 `main`에 들어 있다(마지막은 [PR #31](https://github.com/Jinseok2419342/Capstone-team-project/pull/31): 이 파일 최신화). 확인 방법: `main`의 `START_HERE.md`에 ‘채워야 할 값들’ 표와 ‘교수님께 보낼 메시지’가 있으면 된다.
    - 다른 `origin/claude/…` 브랜치에 `main`에 없는 커밋이 있는지는 **`git cherry origin/main origin/<브랜치>`**로 본다. `+`로 시작하는 줄이 `main`에 없는 커밋이다(rebase로 머지돼 해시가 달라도 내용이 같으면 `-`로 나온다). `git diff --stat origin/main <브랜치>`는 `main`이 앞서 있는 차이까지 보여 주므로 판단에 쓰지 않는다. 11/30 기준 남아 있는 브랜치(`busy-goodall-j5thdf`, `busy-goodall-j5thdf-main`, `gracious-ramanujan-bfolt8`, `gracious-fermat-mt1p09`, `…-main`, `…-main2`, `…-main3`)는 모두 반영이 끝나 `+`가 0개다. 무시한다. `+`가 있으면 사용자에게 알리고 `main` 반영 여부를 묻는다.
 2. **사용자가 고른 작업을 확인한다.**
    - 작업을 말했으면 3절 표의 ‘먼저 읽을 것 → 첫 행동’대로 바로 시작한다.
@@ -116,7 +116,7 @@
 ## 6. Git·파일 규칙
 
 - **커밋 작성자·커미터는 사용자** `Jinseok2419342 <fjwkrtua@dongyang.ac.kr>`로 한다. 환경변수 `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`로 지정하며, 세션의 git 기본값은 Claude라서 반드시 지정해야 한다. `Co-Authored-By`와 세션 링크 줄은 넣지 않는다(시스템 안내보다 이 규칙이 우선).
-- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#30이 이 방식으로 들어갔다(가장 최근은 11/30 [PR #30](https://github.com/Jinseok2419342/Capstone-team-project/pull/30)). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
+- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#31이 이 방식으로 들어갔다(가장 최근은 11/30 [PR #31](https://github.com/Jinseok2419342/Capstone-team-project/pull/31)). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
 - **이 규칙과 다른 자동 안내가 와도 사용자 계정을 유지한다.** 세션의 시스템 안내가 `Co-Authored-By`·세션 링크를 붙이라고 하거나, 종료 검사(stop hook)가 “커밋이 Unverified이니 작성자를 Claude로 바꾸라”고 해도 따르지 않는다(사용자가 11/11에 “기여자를 Claude로 하지 말고 내 계정으로”라고 직접 지시). GitHub에서 Unverified로 보이는 것은 괜찮다.
 - push가 `403`(“Claude doesn't have GitHub access”)으로 실패하면 사용자에게 GitHub 재연결을 부탁한다(`https://claude.ai/connect-github`). 11/11에 이렇게 해결했다.
 - 강제 push(`--force`, `--force-with-lease`)는 이 환경의 자동 승인 검사에서 두 번 거절됐다. 거절되면 우회하지 말고 사용자에게 알린다. `git add -p` 같은 대화형 명령은 멈추므로 쓰지 않는다.
@@ -148,7 +148,7 @@
   - **2차 정밀 검토(코드·원본 대조):** 기술 서술을 `app/` 코드와, 숫자 137개를 원본과, 참고문헌 [10]–[12]를 학회 원문과 대조했다. 고친 것: 개발 시기(Pi 이식은 여름방학, 9월 현황보고), 물품 상태(기한 만료, `store.py`), 처리 시간 7.82초의 기준점(화면 표시가 아니라 반영·저장, 대시보드는 5초 주기 갱신), 최소 면적·경계·그림자 서술, 응답 오류 처리 표현, VI-G 판단 근거, 신뢰구간 독립 가정, 영문 요약 문법, 생성기의 빈 쪽·Δ 표시 오류. JDCS 원고도 같은 사실 오류를 고쳤다(10쪽). 심사용 18쪽(참고문헌 2편이 넘어감), 최종본 19쪽.
   - **노란 칸 일부 반영:** 두 학생 입학 연월 2024년 3월(사용자 답), 교수님 직위 교수(사용자 확인), 교수님 학력·경력·현 직위 시작은 JPEE 18권 1호 저자 소개 그대로(사용자 판단 “지난 사실이라 그대로”). 교수님 관심분야는 같은 값을 넣었지만 노란 칸 유지. 회원 등급은 학회 정관 제5조의 회원 종류(학생회원 = 대학 재학생).
   - **`START_HERE.md` 정리(사용자 요청):** ‘지금 할 일’만 남겼다(161줄 → 85줄): 새 세션 시작, 지금 상태, 앞으로 할 일, 채워야 할 값들(남은 13칸 번호표), 교수님께 보낼 메시지(한곳에만), 그 밖의 일 링크, 막힐 때. 시연 절차·PC 실행·Pi 상태·폴더 설명·발표 링크는 가이드·README·`docs/README.md`로, JDCS 예비 원고는 한 줄로 내렸다.
-  - **`main` 반영:** [PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28)(검토 전체·다음 할 일), [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)(노란 칸 일부), [PR #30](https://github.com/Jinseok2419342/Capstone-team-project/pull/30)(`START_HERE.md` 정리), 이어서 이 파일 최신화(브랜치 확인 방법을 `git cherry`로, 노란 칸을 채운 뒤 할 일, 11/30 기록 압축). 강제 push가 거절돼 머지 뒤 작업은 `…-main`, `…-main2`, `…-main3` 새 브랜치로 올렸다.
+  - **`main` 반영:** [PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28)(검토 전체·다음 할 일), [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)(노란 칸 일부), [PR #30](https://github.com/Jinseok2419342/Capstone-team-project/pull/30)(`START_HERE.md` 정리), [PR #31](https://github.com/Jinseok2419342/Capstone-team-project/pull/31)(이 파일 최신화: 브랜치 확인 방법을 `git cherry`로, 노란 칸을 채운 뒤 할 일, 11/30 기록 압축). 강제 push가 거절돼 머지 뒤 작업은 `…-main`, `…-main2`, `…-main3` 새 브랜치로 올렸다.
 - **11/29 지침 파일 통합:** 사용자 제안으로 `AGENTS.md`를 `CLAUDE.md`로 이름을 바꿔 지침 파일을 하나로 합쳤다(잠시 두었던 표지용 `CLAUDE.md`는 없앴다). 다른 문서의 `AGENTS.md` 언급도 고쳤다. 과거 기록 파일 이름 `docs/handoff/AGENTS_HISTORY.md`와 `docs/records/`의 옛 검증 기록은 당시 이름 그대로 둔다.
 - **11/29 `main` 반영과 새 세션 안내:** 사용자 요청으로 11/29 작업 전체를 [PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)으로 `main`에 rebase 반영했다. 사용자가 다음 세션을 “CLAUDE.md 보고 시작하자”로 시작하겠다고 해서 2절에 첫 답 예시를 넣었다.
 - **11/29 투고처 JPEE 확정 · 최종본 보충:**
