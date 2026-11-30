@@ -22,7 +22,7 @@
 | 원고 읽기 | [공식 양식 근사 조판 PDF — 10쪽(심사용, 저자 정보 없음)](REFOUND_FULL_MANUSCRIPT.pdf) |
 | 원고 수정·HWP로 옮기기 | [편집 원고](PAPER_DRAFT_JDCS.md) |
 | 공식 규격 대조·HWP 이식 방법·투고 전 확인 | [개정 상태](REVISION_STATUS.md) |
-| **JPEE(투고처)** | [안내·투고 순서·노란 칸](jpee/README.md) · [심사용 워드](REFOUND_JPEE_MANUSCRIPT.docx)([미리보기](jpee/REFOUND_JPEE_PREVIEW.pdf)) · [최종본 워드](REFOUND_JPEE_MANUSCRIPT_FINAL.docx)([미리보기](jpee/REFOUND_JPEE_FINAL_PREVIEW.pdf)) · [원고](jpee/PAPER_DRAFT_JPEE.md) |
+| **JPEE(투고처)** | [안내·투고 순서·노란 칸](jpee/README.md) · [심사 관점 검토(11/30)](jpee/REVIEW_2026-11-30.md) · [심사용 워드](REFOUND_JPEE_MANUSCRIPT.docx)([미리보기](jpee/REFOUND_JPEE_PREVIEW.pdf)) · [최종본 워드](REFOUND_JPEE_MANUSCRIPT_FINAL.docx)([미리보기](jpee/REFOUND_JPEE_FINAL_PREVIEW.pdf)) · [원고](jpee/PAPER_DRAFT_JPEE.md) |
 | 학회 공식 양식·규정 | [양식 HWP(2026년 7월)](template/JDCS_TEMPLATE_2026-07.hwp) · [양식 안내문 텍스트](template/JDCS_TEMPLATE_2026-07.txt) · [투고 규정](template/JDCS_SUBMISSION_RULES.txt) |
 | 숫자 근거 | [10/25 실험 결과](RESULTS_2026-10-25.md)(발표·논문 공통 원본) · [원고 숫자 출처표](MANUSCRIPT_NUMBERS.md)(원고 숫자 하나하나의 출처와 계산) |
 | 다시 실험할 때만 | [실험 진행 안내](EXPERIMENT_GUIDE.md)(10/25에 알게 된 주의점 포함) |
