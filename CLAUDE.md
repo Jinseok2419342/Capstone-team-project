@@ -31,7 +31,7 @@
 - **심사용 원고는 익명(규정).** 저자·학교 이름·감사의 글·저자 소개는 최종본에만 넣는다. 생성기가 심사용에 이름·학교가 남으면 실패한다.
 
 **앞으로 할 일 — 다음 세션의 목표(11/30 사용자와 정리, 사용자용 표는 `START_HERE.md` ‘앞으로 할 일’):** 원고는 끝났고 남은 순서는 교수님 확인 → 투고 → 심사 대응 → 최종본 제출이다.
-1. **(사용자, 다음 세션 전) 교수님께 메시지 보내기** — `docs/paper/jpee/README.md` 5절의 메시지(11/30 보강: 18권 1호 영문 표기 확인, 이메일, 감사의 글, 투고자, 이해 상충, 바뀐 제목)와 미리보기 PDF 두 개. 권기원 영문 이름 철자도 확인한다(입학 연월은 2024년 3월로 반영 완료).
+1. **(사용자, 다음 세션 전) 교수님께 메시지 보내기** — `START_HERE.md` ‘교수님께 보낼 메시지’(11/30 보강: 18권 1호 영문 표기 확인, 이메일, 감사의 글, 투고자, 이해 상충, 바뀐 제목)와 미리보기 PDF 두 개. 권기원 영문 이름 철자도 확인한다(입학 연월은 2024년 3월로 반영 완료).
 2. **(다음 세션) 최종본 노란 칸 채우기** — 사용자가 교수님 답을 가져오면 원고의 `==…==`를 바꾸고(확정되면 `==`도 지움) 다시 빌드한다. 번호별 목록(무엇인지·임시값·참고)은 `START_HERE.md` ‘채워야 할 값들’ 표 하나로 관리한다. 남은 노란 칸: 권기원·교수님 영문 이름, 학과 영문 이름, 교수님 전자우편, 감사의 글의 연도·사업명, 세 사람의 회원 등급·관심분야, 사진. 11/30 반영 완료: 두 학생 입학 연월(2024년 3월, 사용자 답), 교수님 직위(교수), 교수님 학력·경력과 현 직위 시작(JPEE 18권 1호 저자 소개 그대로 — 사용자가 “지난 사실이라 그대로”라고 판단). 추측해서 채우지 않는다. 교수님 영문 이름(`Hwan Soo Kang`)·영문 소속(`Department of Artificial Intelligence`) 등 18권 1호 자료는 `REVIEW_2026-11-30.md` 7절에 있다(교수님 확인 뒤에 넣는다). 심사용 워드는 바뀌지 않아야 한다.
 3. **(다음 세션) 투고 안내** — 회원 가입 → KCI 유사도 검사(심사용 워드) → 온라인 투고(저자 3명 입력, 커버레터에 이해 상충 문구)(`docs/paper/jpee/README.md` 4·6절). 사용자가 화면 문구를 붙여 주면 한 단계씩 안내한다. 누가 투고할지는 교수님과 정한다.
 4. (투고 뒤) 심사 결과 대응 — 의견별 원고 수정과 답변서. 예상 질의와 답할 방향은 `REVIEW_2026-11-30.md` 5절.
@@ -43,7 +43,7 @@
 사용자는 보통 **“CLAUDE.md 보고 시작하자”**라고 말한다(예전 문구 “AGENT.md, START_HERE.md 읽고 시작하자”도 같은 뜻). 이 파일과 [`START_HERE.md`](START_HERE.md)만 읽으면 시작할 수 있게 써 두었다. 이 파일은 세션에 자동으로 불러와지므로, 사용자용 안내인 `START_HERE.md`를 이어서 읽는다.
 
 1. **최신인지 확인한다.** `git fetch origin` 후 `git log --oneline -5 origin/main`과 `git branch -r`을 본다.
-   - 2026-11-30 기준 모든 작업이 `main`에 들어 있다([PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28), 노란 칸 일부와 ‘채워야 할 값들’ 표는 [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)). 확인 방법: `main`에 `docs/paper/jpee/REVIEW_2026-11-30.md`가 있고 `START_HERE.md`에 ‘앞으로 할 일 — 다음 세션의 목표’ 표가 있으면 된다.
+   - 2026-11-30 기준 모든 작업이 `main`에 들어 있다([PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28), 노란 칸 일부와 ‘채워야 할 값들’ 표는 [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)). 확인 방법: `main`에 `docs/paper/jpee/REVIEW_2026-11-30.md`가 있고 `START_HERE.md`에 ‘채워야 할 값들’ 표와 ‘교수님께 보낼 메시지’가 있으면 된다.
    - 다른 `origin/claude/…` 브랜치에 `main`에 없는 내용이 있으면(`git diff --stat origin/main <브랜치>`로 확인) 사용자에게 알리고 `main` 반영 여부를 묻는다. 내용 차이가 없으면 옛 브랜치이니 무시한다(커밋 해시만 달라 “앞서 있다”고 보일 수 있다).
 2. **사용자가 고른 작업을 확인한다.**
    - 작업을 말했으면 3절 표의 ‘먼저 읽을 것 → 첫 행동’대로 바로 시작한다.
@@ -61,9 +61,9 @@
 | ① **논문 투고(JPEE)** | `docs/paper/jpee/README.md`(0절 파일 두 개, 4절 투고 순서, 5절 노란 칸, 6절 입력표·커버레터), 11/30 검토 `docs/paper/jpee/REVIEW_2026-11-30.md` | 투고처는 JPEE로 정해졌다(다시 묻지 않는다). 사용자가 노란 칸 값을 가져오면 `jpee/PAPER_DRAFT_JPEE.md`의 `==…==`를 바꾸고 → `python docs/paper/jpee/build_jpee_docx.py`(심사용·최종본 함께 생성) → LibreOffice로 PDF 변환해 눈으로 확인 → `jpee/REFOUND_JPEE_PREVIEW.pdf`·`REFOUND_JPEE_FINAL_PREVIEW.pdf` 교체. 투고 단계는 `jpee/README.md` 4절을 한 단계씩 쉽게 안내하고, 화면 문구를 붙여 주면 그에 맞춰 돕는다. **심사용 파일에는 저자·학교 이름을 넣지 않는다.** JDCS 예비 원고를 고칠 일이 생기면 `make_figures.py` → `build_manuscript.py`로 PDF를 다시 만들고 10쪽 이내인지 확인한다. **두 원고의 숫자는 항상 같게 유지한다.** 새 실험은 심사위원이 요청할 때만 한다. |
 | ①-2 심사 결과 대응 | 위와 같음 + 사용자가 붙여 준 심사 의견 | 의견별로 원고를 고치고 ‘심사 의견 답변서’를 쓴다. JDCS 답변서 양식은 학회 자료실 ‘주요양식’에 있다(`dcs.or.kr`). 측정하지 않은 것을 요구받으면 만들지 말고 한계로 답하거나 사용자에게 추가 실험 여부를 묻는다. |
 | ② 발표 자료(필요할 때만) | `docs/presentation/final/README.md` | 최종보고 덱은 고치지 않는다(1절). 새 발표 자료가 필요하면 사용자 요청을 받아 새로 만든다. 기존 덱 아티팩트(`https://claude.ai/artifact/DsBPmugyoDJ7YLKdYD5G9B`)를 참고할 때는 `Artifact` 도구로 다시 읽는다. |
-| ③ Pi 시연·실기 확인 | `START_HERE.md` ‘확정한 시연 실행·종료 순서’ → `docs/guides/WINDOWS_HOTSPOT_GUIDE.md` → `docs/guides/PI_ACCEPTANCE_CHECKLIST.md` | 실행 7단계·종료 4단계는 바꾸지 않는다. 결과는 사용자가 붙여 준 출력·보고로만 기록한다. |
+| ③ Pi 시연·실기 확인 | `docs/guides/WINDOWS_HOTSPOT_GUIDE.md`(2–4절: 실행 7단계·종료 4단계·이름 오류 대응) → `docs/guides/PI_ACCEPTANCE_CHECKLIST.md` | 실행 7단계·종료 4단계는 바꾸지 않는다. 결과는 사용자가 붙여 준 출력·보고로만 기록한다. |
 | ④ Pi API 키 교체·제공자 전환 | `docs/guides/PI_API_KEY_CHANGE.md` | 키 값은 사용자가 Pi에서 직접 넣는다. 10/25 실험은 Gemini 3.5 Flash-Lite(`gemini-3.5-flash-lite`)로 했다. |
-| ⑤ PC 자체 앱 실행 | `START_HERE.md` ‘PC 실행 환경 다시 준비하기’ | 처음이면 `setup.ps1` → `start.ps1`. |
+| ⑤ PC 자체 앱 실행 | `README.md` ‘실행 및 운영 가이드’ 1절 | 처음이면 `setup.ps1` → `start.ps1`. |
 
 ## 4. 사용자와 일하는 방식
 
@@ -124,7 +124,7 @@
   - 완성본(PDF·PPTX·HWP)은 `docs/` 아래 주제 폴더 바로 아래에, 생성 원본·작업 자료는 그 하위 폴더에 둔다(지도는 `docs/README.md`).
   - 다 쓴 제작용 문서는 사용자 요청이 있을 때 지우고 Git 이력에 남긴다.
   - `.env`, `.venv/`, `data/`(실제 DB·사진), `dist/`(Pi 배포 파일)는 Git 밖이라 클라우드 세션에는 없다. 삭제된 것이 아니다.
-- 문서를 바꾸면 `START_HERE.md`·이 파일·`docs/handoff/SESSION_HANDOFF.md` 맨 위·관련 README를 함께 갱신하고 상대 링크를 점검한다. 지침 파일은 이 `CLAUDE.md` 하나만 둔다(`AGENTS.md`를 다시 만들지 않는다).
+- 문서를 바꾸면 `START_HERE.md`·이 파일·`docs/handoff/SESSION_HANDOFF.md` 맨 위·관련 README를 함께 갱신하고 상대 링크를 점검한다. **`START_HERE.md`는 사용자의 ‘지금 할 일’만 둔다**(지금 상태, 앞으로 할 일, 채워야 할 값들, 교수님께 보낼 메시지, 짧은 링크). 끝난 일·발표 링크·폴더 설명·시연 절차·실행 방법은 `README.md`·`docs/README.md`·각 가이드에 두고, 지난 기록은 이 파일 8절과 `SESSION_HANDOFF.md`에 둔다(11/30 사용자 요청). 지침 파일은 이 `CLAUDE.md` 하나만 둔다(`AGENTS.md`를 다시 만들지 않는다).
 
 ## 7. 환경 메모 (클라우드 세션)
 
@@ -142,6 +142,7 @@
 
 ## 8. 최근 작업 기록 (최신순, 요약)
 
+- **11/30 `START_HERE.md` 정리:** 사용자가 “끝난 것·이미 바뀐 것(AGENTS.md 언급)·발표 링크·예비 원고 표가 뒤섞여 있다”고 해서 ‘지금 할 일’만 남기도록 다시 썼다(161줄 → 약 90줄). 남긴 것: 새 세션 시작, 지금 상태(심사용·최종본 파일 표), 앞으로 할 일, 채워야 할 값들(남은 13칸으로 번호를 다시 매기고 반영 완료는 한 줄로), 교수님께 보낼 메시지(`jpee/README.md` 5절에서 옮겨 와 한곳에만 둠), 그 밖의 일 링크, 막힐 때. 뺀 것: 시연 실행·종료 절차(핫스팟 가이드에 있음), PC 실행 환경(README), Pi 상태(README ‘검증 현황’), 파일 정리 기록·폴더 설명(이력·`docs/README.md`), 발표 덱 결정(이 파일 1절), 학교 일정, AGENTS.md 언급. JDCS 예비 원고는 마지막 한 줄로 내렸다. README 빠른 링크의 논문 줄을 JPEE 기준으로 바꿨다.
 - **11/30 노란 칸 일부 반영과 ‘채워야 할 값들’ 표:** 사용자 답으로 두 학생 입학 연월(2024년 3월)과 교수님 직위(교수)를 확정하고, 교수님 학력·경력·현 직위 시작은 “지난 사실이라 그대로”라는 사용자 판단으로 JPEE 18권 1호 저자 소개를 원문 순서대로 넣었다(교수님 관심분야는 같은 값을 넣었지만 노란 칸 유지). 번호·무엇인지·임시값·참고 표를 `START_HERE.md` ‘채워야 할 값들’에 두었다. 회원 등급은 학회 정관 제5조의 회원 종류(학생회원은 대학 재학생)다. 원래 브랜치가 이미 머지돼 강제 push가 거절되어, 사용자 허락으로 새 브랜치 `claude/gracious-fermat-mt1p09-main`에 올리고 [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)로 `main`에 rebase 반영했다.
 - **11/30 `main` 반영과 다음 할 일 정리:** 사용자 요청으로 11/30 작업 전체를 [PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28)로 `main`에 rebase 반영했다. 사용자가 “다음 AI 세션은 정리한 할 일을 목표로 한다”고 해서, 앞으로 할 일(교수님 메시지 → 노란 칸 → 투고 → 심사 대응 → 최종본 제출, 선택: Pi·JDCS)을 1절과 `START_HERE.md` ‘앞으로 할 일’ 표에 정리하고, 교수님께 보낼 메시지(`docs/paper/jpee/README.md` 5절)를 18권 1호 표기 확인 등으로 보강했다.
 - **11/30 JPEE 원고 심사 관점 검토·보완:**
