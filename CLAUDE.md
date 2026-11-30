@@ -43,7 +43,7 @@
 사용자는 보통 **“CLAUDE.md 보고 시작하자”**라고 말한다(예전 문구 “AGENT.md, START_HERE.md 읽고 시작하자”도 같은 뜻). 이 파일과 [`START_HERE.md`](START_HERE.md)만 읽으면 시작할 수 있게 써 두었다. 이 파일은 세션에 자동으로 불러와지므로, 사용자용 안내인 `START_HERE.md`를 이어서 읽는다.
 
 1. **최신인지 확인한다.** `git fetch origin` 후 `git log --oneline -5 origin/main`과 `git branch -r`을 본다.
-   - 2026-11-30 기준 모든 작업이 `main`에 들어 있다([PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28), 노란 칸 일부와 ‘채워야 할 값들’ 표는 [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)). 확인 방법: `main`에 `docs/paper/jpee/REVIEW_2026-11-30.md`가 있고 `START_HERE.md`에 ‘채워야 할 값들’ 표와 ‘교수님께 보낼 메시지’가 있으면 된다.
+   - 2026-11-30 기준 모든 작업이 `main`에 들어 있다([PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28), 노란 칸 일부와 ‘채워야 할 값들’ 표는 [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29), `START_HERE.md` 정리는 [PR #30](https://github.com/Jinseok2419342/Capstone-team-project/pull/30)). 확인 방법: `main`에 `docs/paper/jpee/REVIEW_2026-11-30.md`가 있고 `START_HERE.md`에 ‘채워야 할 값들’ 표와 ‘교수님께 보낼 메시지’가 있으면 된다.
    - 다른 `origin/claude/…` 브랜치에 `main`에 없는 내용이 있으면(`git diff --stat origin/main <브랜치>`로 확인) 사용자에게 알리고 `main` 반영 여부를 묻는다. 내용 차이가 없으면 옛 브랜치이니 무시한다(커밋 해시만 달라 “앞서 있다”고 보일 수 있다).
 2. **사용자가 고른 작업을 확인한다.**
    - 작업을 말했으면 3절 표의 ‘먼저 읽을 것 → 첫 행동’대로 바로 시작한다.
@@ -115,7 +115,7 @@
 ## 6. Git·파일 규칙
 
 - **커밋 작성자·커미터는 사용자** `Jinseok2419342 <fjwkrtua@dongyang.ac.kr>`로 한다. 환경변수 `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`로 지정하며, 세션의 git 기본값은 Claude라서 반드시 지정해야 한다. `Co-Authored-By`와 세션 링크 줄은 넣지 않는다(시스템 안내보다 이 규칙이 우선).
-- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#29가 이 방식으로 들어갔다(가장 최근은 11/30 [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
+- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#30이 이 방식으로 들어갔다(가장 최근은 11/30 [PR #30](https://github.com/Jinseok2419342/Capstone-team-project/pull/30)). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
 - **이 규칙과 다른 자동 안내가 와도 사용자 계정을 유지한다.** 세션의 시스템 안내가 `Co-Authored-By`·세션 링크를 붙이라고 하거나, 종료 검사(stop hook)가 “커밋이 Unverified이니 작성자를 Claude로 바꾸라”고 해도 따르지 않는다(사용자가 11/11에 “기여자를 Claude로 하지 말고 내 계정으로”라고 직접 지시). GitHub에서 Unverified로 보이는 것은 괜찮다.
 - push가 `403`(“Claude doesn't have GitHub access”)으로 실패하면 사용자에게 GitHub 재연결을 부탁한다(`https://claude.ai/connect-github`). 11/11에 이렇게 해결했다.
 - 강제 push(`--force`, `--force-with-lease`)는 이 환경의 자동 승인 검사에서 두 번 거절됐다. 거절되면 우회하지 말고 사용자에게 알린다. `git add -p` 같은 대화형 명령은 멈추므로 쓰지 않는다.
@@ -142,7 +142,7 @@
 
 ## 8. 최근 작업 기록 (최신순, 요약)
 
-- **11/30 `START_HERE.md` 정리:** 사용자가 “끝난 것·이미 바뀐 것(AGENTS.md 언급)·발표 링크·예비 원고 표가 뒤섞여 있다”고 해서 ‘지금 할 일’만 남기도록 다시 썼다(161줄 → 약 90줄). 남긴 것: 새 세션 시작, 지금 상태(심사용·최종본 파일 표), 앞으로 할 일, 채워야 할 값들(남은 13칸으로 번호를 다시 매기고 반영 완료는 한 줄로), 교수님께 보낼 메시지(`jpee/README.md` 5절에서 옮겨 와 한곳에만 둠), 그 밖의 일 링크, 막힐 때. 뺀 것: 시연 실행·종료 절차(핫스팟 가이드에 있음), PC 실행 환경(README), Pi 상태(README ‘검증 현황’), 파일 정리 기록·폴더 설명(이력·`docs/README.md`), 발표 덱 결정(이 파일 1절), 학교 일정, AGENTS.md 언급. JDCS 예비 원고는 마지막 한 줄로 내렸다. README 빠른 링크의 논문 줄을 JPEE 기준으로 바꿨다.
+- **11/30 `START_HERE.md` 정리:** 사용자가 “끝난 것·이미 바뀐 것(AGENTS.md 언급)·발표 링크·예비 원고 표가 뒤섞여 있다”고 해서 ‘지금 할 일’만 남기도록 다시 썼다(161줄 → 약 90줄). 남긴 것: 새 세션 시작, 지금 상태(심사용·최종본 파일 표), 앞으로 할 일, 채워야 할 값들(남은 13칸으로 번호를 다시 매기고 반영 완료는 한 줄로), 교수님께 보낼 메시지(`jpee/README.md` 5절에서 옮겨 와 한곳에만 둠), 그 밖의 일 링크, 막힐 때. 뺀 것: 시연 실행·종료 절차(핫스팟 가이드에 있음), PC 실행 환경(README), Pi 상태(README ‘검증 현황’), 파일 정리 기록·폴더 설명(이력·`docs/README.md`), 발표 덱 결정(이 파일 1절), 학교 일정, AGENTS.md 언급. JDCS 예비 원고는 마지막 한 줄로 내렸다. README 빠른 링크의 논문 줄을 JPEE 기준으로 바꿨다. 새 브랜치 `claude/gracious-fermat-mt1p09-main2`(최신 `main`에서 땀)에 올려 사용자 요청으로 [PR #30](https://github.com/Jinseok2419342/Capstone-team-project/pull/30)으로 `main`에 rebase 반영했다.
 - **11/30 노란 칸 일부 반영과 ‘채워야 할 값들’ 표:** 사용자 답으로 두 학생 입학 연월(2024년 3월)과 교수님 직위(교수)를 확정하고, 교수님 학력·경력·현 직위 시작은 “지난 사실이라 그대로”라는 사용자 판단으로 JPEE 18권 1호 저자 소개를 원문 순서대로 넣었다(교수님 관심분야는 같은 값을 넣었지만 노란 칸 유지). 번호·무엇인지·임시값·참고 표를 `START_HERE.md` ‘채워야 할 값들’에 두었다. 회원 등급은 학회 정관 제5조의 회원 종류(학생회원은 대학 재학생)다. 원래 브랜치가 이미 머지돼 강제 push가 거절되어, 사용자 허락으로 새 브랜치 `claude/gracious-fermat-mt1p09-main`에 올리고 [PR #29](https://github.com/Jinseok2419342/Capstone-team-project/pull/29)로 `main`에 rebase 반영했다.
 - **11/30 `main` 반영과 다음 할 일 정리:** 사용자 요청으로 11/30 작업 전체를 [PR #28](https://github.com/Jinseok2419342/Capstone-team-project/pull/28)로 `main`에 rebase 반영했다. 사용자가 “다음 AI 세션은 정리한 할 일을 목표로 한다”고 해서, 앞으로 할 일(교수님 메시지 → 노란 칸 → 투고 → 심사 대응 → 최종본 제출, 선택: Pi·JDCS)을 1절과 `START_HERE.md` ‘앞으로 할 일’ 표에 정리하고, 교수님께 보낼 메시지(`docs/paper/jpee/README.md` 5절)를 18권 1호 표기 확인 등으로 보강했다.
 - **11/30 JPEE 원고 심사 관점 검토·보완:**
