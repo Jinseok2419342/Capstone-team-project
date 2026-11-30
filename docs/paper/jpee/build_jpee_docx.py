@@ -24,7 +24,7 @@ import sys
 from docx import Document
 from docx.enum.table import WD_TABLE_ALIGNMENT
 from docx.enum.table import WD_ROW_HEIGHT_RULE
-from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK, WD_COLOR_INDEX
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_COLOR_INDEX
 from docx.oxml import OxmlElement, parse_xml
 from docx.oxml.ns import qn
 from docx.shared import Mm, Pt
@@ -160,6 +160,12 @@ class Builder:
 
     def blank(self):
         return self.par()
+
+    def drop_trailing_blanks(self):
+        """Remove empty spacer paragraphs at the end of the body (they can spill onto an otherwise empty page)."""
+        body = self.doc.element.body
+        while len(body) > 1 and body[-2].tag == qn('w:p') and not ''.join(body[-2].itertext()).strip():
+            body.remove(body[-2])
 
     def heading1(self, text):
         self.blank()
@@ -311,8 +317,8 @@ def build(final):
             b.par(blocks[i], indent=10)
             i += 1
         elif blk == '# 저 자 소 개':
-            b.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-            b.par('저 자 소 개', WD_ALIGN_PARAGRAPH.LEFT, bold=True)
+            b.drop_trailing_blanks()
+            b.par('저 자 소 개', WD_ALIGN_PARAGRAPH.LEFT, bold=True).paragraph_format.page_break_before = True
             b.blank()
             tail = 'bios'
         elif tail == 'bios':
@@ -339,8 +345,8 @@ def build(final):
             b.heading1('참 고 문 헌')
             tail = 'refs'
         elif blk == '# 그림과 표':
-            b.doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
-            b.par('그림과 표', WD_ALIGN_PARAGRAPH.CENTER, bold=True)
+            b.drop_trailing_blanks()
+            b.par('그림과 표', WD_ALIGN_PARAGRAPH.CENTER, bold=True).paragraph_format.page_break_before = True
             b.blank()
             tail = 'floats'
         elif blk.startswith('# '):
@@ -369,6 +375,7 @@ def build(final):
     assert len(en.split()) <= ABSTRACT_EN_MAX, f'English abstract has {len(en.split())} words (limit {ABSTRACT_EN_MAX})'
     assert len(info['keywords']) == KEYWORDS and info['keywords'] == sorted(info['keywords'], key=str.lower)
     assert info['references'] >= 10
+    b.drop_trailing_blanks()   # a spacer after the last table must not spill onto an empty page
     b.doc.core_properties.author = ''
     b.doc.core_properties.last_modified_by = ''
     b.doc.core_properties.title = ''

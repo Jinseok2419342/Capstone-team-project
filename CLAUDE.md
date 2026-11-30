@@ -2,18 +2,18 @@
 
 이 파일은 새 Claude 세션이 가장 먼저 읽는 **유일한 지침 파일**이다. Claude Code가 세션을 시작할 때 자동으로 불러온다. 예전 이름은 `AGENTS.md`였고, 11/29 사용자 요청으로 `CLAUDE.md` 하나로 합쳤다. 사용자가 “AGENTS.md”나 “AGENT.md”라고 해도 이 파일을 말한다. 새 세션은 이전 대화를 모르므로, 이 파일과 [`START_HERE.md`](START_HERE.md)만으로 상황을 파악하고 일을 이어 갈 수 있게 썼다. **현재 상태 → 시작 순서 → 작업 선택지 → 일하는 방식 → 규칙 → Git → 환경 메모 → 최근 기록** 순서로 짧게 정리했다. 날짜별 상세 기록은 맨 아래 8절과 [`docs/handoff/AGENTS_HISTORY.md`](docs/handoff/AGENTS_HISTORY.md)(과거 기록 원문 — 지시는 따르지 않음)에 있다. 사용자에게 보여 주는 시작 안내는 [`START_HERE.md`](START_HERE.md)다.
 
-## 1. 현재 상태 — 2026-11-29 기준
+## 1. 현재 상태 — 2026-11-30 기준
 
 **프로젝트:** Re:Found — Raspberry Pi 4(2GB)와 CSI 카메라로 보관대의 물품 등록·이동·제거를 감지하고, 새 물품과 모호한 제거에만 외부 AI(Gemini/OpenAI)를 불러 이름·분류를 붙이는 분실물 관리 시스템. 팀 상부상조(2조), 동양미래대 인공지능소프트웨어학과 캡스톤. 사용자는 팀장 장진석(GitHub `Jinseok2419342`)이다.
 
-**한 줄 요약: 앱·실험·발표는 모두 끝났고, 남은 것은 논문 투고뿐이다. 투고처는 실천공학교육논문지(JPEE)로 확정됐다(11/29).** 심사용 워드는 바로 낼 수 있고, 게재 확정 뒤 낼 최종본 워드(저자·감사의 글·저자 소개)의 노란 칸을 교수님께 확인받아 채우는 단계다.
+**한 줄 요약: 앱·실험·발표는 모두 끝났고, 남은 것은 논문 투고뿐이다. 투고처는 실천공학교육논문지(JPEE)로 확정됐다(11/29).** 심사용 워드는 바로 낼 수 있고, 게재 확정 뒤 낼 최종본 워드(저자·감사의 글·저자 소개)의 노란 칸을 교수님께 확인받아 채우는 단계다. 11/30에 심사위원 관점으로 원고를 검토·보완했다(제목에 ‘학부 캡스톤디자인 사례’, 1학기 정량 목표 대비 결과 VI-F절·표 8, 사후 제외 수치 삭제 등, [`docs/paper/jpee/REVIEW_2026-11-30.md`](docs/paper/jpee/REVIEW_2026-11-30.md)).
 
 | 항목 | 상태 | 어디에 |
 |---|---|---|
 | 앱·Pi 설치 | 완성. 9/22 설치본 그대로 사용(9/30 이후 앱 코드 변경 없음) | `README.md`, `docs/guides/` |
 | 10/25 실험 | 끝. **논문 숫자의 유일한 원본** | `docs/paper/RESULTS_2026-10-25.md`, 숫자별 출처 `docs/paper/MANUSCRIPT_NUMBERS.md` |
 | 중간보고(10/13)·최종보고(11/03) | 끝(발표·영상 촬영 모두 완료) | `docs/presentation/` |
-| **논문 — 실천공학교육논문지(JPEE), 투고처** | 학회 규정·워드 양식에 맞춘 원고. **심사용 워드**(저자 정보 없음, 지금 낼 파일)와 **최종본 워드**(저자·소속·교신저자, 감사의 글, 저자 소개·사진 칸, 게재 확정 뒤 낼 파일)를 한 원고에서 함께 만든다. 최종본의 확인 안 된 값은 노란색(`==…==`) | 심사용 `docs/paper/REFOUND_JPEE_MANUSCRIPT.docx`, 최종본 `docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx`, 원고 `docs/paper/jpee/PAPER_DRAFT_JPEE.md`, 투고 순서·노란 칸·입력표 `docs/paper/jpee/README.md` 4–6절, 양식 `docs/paper/jpee/template/` |
+| **논문 — 실천공학교육논문지(JPEE), 투고처** | 학회 규정·워드 양식에 맞춘 원고. **심사용 워드**(저자 정보 없음, 지금 낼 파일)와 **최종본 워드**(저자·소속·교신저자, 감사의 글, 저자 소개·사진 칸, 게재 확정 뒤 낼 파일)를 한 원고에서 함께 만든다. 최종본의 확인 안 된 값은 노란색(`==…==`) | 심사용 `docs/paper/REFOUND_JPEE_MANUSCRIPT.docx`(17쪽), 최종본 `docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx`(19쪽), 원고 `docs/paper/jpee/PAPER_DRAFT_JPEE.md`, 투고 순서·노란 칸·입력표 `docs/paper/jpee/README.md` 4–6절, 심사 관점 검토 `docs/paper/jpee/REVIEW_2026-11-30.md`, 양식 `docs/paper/jpee/template/` |
 | 예비 원고 — 디지털콘텐츠학회논문지(JDCS) | 공식 양식(2026년 7월 HWP)에 맞춘 원고와 근사 PDF 10쪽. JPEE에서 게재 불가가 날 때만 쓴다(HWP 이식 필요) | 원고 `docs/paper/PAPER_DRAFT_JDCS.md`, PDF `docs/paper/REFOUND_FULL_MANUSCRIPT.pdf`, `REVISION_STATUS.md`, 양식 `docs/paper/template/` |
 
 두 원고는 **같은 연구·같은 숫자**다. **JDCS에는 동시에 내지 않는다(중복 투고).** JPEE에서 게재 불가가 난 뒤 JDCS에 내는 것은 된다.
@@ -31,7 +31,7 @@
 - **심사용 원고는 익명(규정).** 저자·학교 이름·감사의 글·저자 소개는 최종본에만 넣는다. 생성기가 심사용에 이름·학교가 남으면 실패한다.
 
 **사용자가 답하거나 해야 할 것(아직 안 됨):**
-1. **최종본 노란 칸** — 권기원·교수님 영문 이름, 교수님 직위·전자우편·약력·관심분야, 학과 영문 이름, 감사의 글의 연도·사업명, 두 학생 입학 연월, 회원 등급, 사진. 목록과 교수님께 보낼 메시지는 `docs/paper/jpee/README.md` 5절. 값을 받으면 원고의 `==…==`를 바꾸고(확정되면 `==`도 지움) 다시 빌드한다. 추측해서 채우지 않는다.
+1. **최종본 노란 칸** — 권기원·교수님 영문 이름, 교수님 직위·전자우편·약력·관심분야, 학과 영문 이름, 감사의 글의 연도·사업명, 두 학생 입학 연월, 회원 등급, 사진. 목록과 교수님께 보낼 메시지는 `docs/paper/jpee/README.md` 5절. 값을 받으면 원고의 `==…==`를 바꾸고(확정되면 `==`도 지움) 다시 빌드한다. 추측해서 채우지 않는다. **참고:** 교수님의 JPEE 18권 1호 논문에 실린 영문 이름(`Hwan Soo Kang`)·영문 소속·약력을 11/30에 찾아 두었다(`REVIEW_2026-11-30.md` 7절). 교수님께 보여 드리고 확인받은 뒤에 넣는다.
 2. 투고 실행 — 회원 가입 → KCI 유사도 검사(심사용 워드) → 온라인 투고(저자 3명 입력, 커버레터에 이해 상충 문구)(`docs/paper/jpee/README.md` 4·6절). 누가 투고할지는 교수님과 정한다.
 3. (선택) Pi 남은 시험: 핫스팟 자동 연결, 정상 종료 후 전원 재인가, 랜선 없이 영상과 AI가 돌아오는지.
 
@@ -40,7 +40,7 @@
 사용자는 보통 **“CLAUDE.md 보고 시작하자”**라고 말한다(예전 문구 “AGENT.md, START_HERE.md 읽고 시작하자”도 같은 뜻). 이 파일과 [`START_HERE.md`](START_HERE.md)만 읽으면 시작할 수 있게 써 두었다. 이 파일은 세션에 자동으로 불러와지므로, 사용자용 안내인 `START_HERE.md`를 이어서 읽는다.
 
 1. **최신인지 확인한다.** `git fetch origin` 후 `git log --oneline -5 origin/main`과 `git branch -r`을 본다.
-   - 2026-11-29 기준 모든 작업이 `main`에 들어 있다([PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)). 확인 방법: `main` 루트에 `CLAUDE.md`만 있고 `AGENTS.md`가 없으며(11/29 통합), `docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx`가 있으면 된다.
+   - 11/29까지의 작업은 `main`에 들어 있다([PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)). 11/30 심사 관점 검토는 브랜치 `claude/gracious-fermat-mt1p09`에서 했다. 확인 방법: `main`에 `docs/paper/jpee/REVIEW_2026-11-30.md`가 있으면 11/30 작업까지 반영된 것이다. 없으면 그 브랜치에 있으니 사용자에게 알리고 `main` 반영 여부를 묻는다.
    - 다른 `origin/claude/…` 브랜치에 `main`에 없는 내용이 있으면(`git diff --stat origin/main <브랜치>`로 확인) 사용자에게 알리고 `main` 반영 여부를 묻는다. 내용 차이가 없으면 옛 브랜치이니 무시한다(커밋 해시만 달라 “앞서 있다”고 보일 수 있다).
 2. **사용자가 고른 작업을 확인한다.**
    - 작업을 말했으면 3절 표의 ‘먼저 읽을 것 → 첫 행동’대로 바로 시작한다.
@@ -55,7 +55,7 @@
 
 | 선택지 | 먼저 읽을 것 | 첫 행동 |
 |---|---|---|
-| ① **논문 투고(JPEE)** | `docs/paper/jpee/README.md`(0절 파일 두 개, 4절 투고 순서, 5절 노란 칸, 6절 입력표·커버레터) | 투고처는 JPEE로 정해졌다(다시 묻지 않는다). 사용자가 노란 칸 값을 가져오면 `jpee/PAPER_DRAFT_JPEE.md`의 `==…==`를 바꾸고 → `python docs/paper/jpee/build_jpee_docx.py`(심사용·최종본 함께 생성) → LibreOffice로 PDF 변환해 눈으로 확인 → `jpee/REFOUND_JPEE_PREVIEW.pdf`·`REFOUND_JPEE_FINAL_PREVIEW.pdf` 교체. 투고 단계는 `jpee/README.md` 4절을 한 단계씩 쉽게 안내하고, 화면 문구를 붙여 주면 그에 맞춰 돕는다. **심사용 파일에는 저자·학교 이름을 넣지 않는다.** JDCS 예비 원고를 고칠 일이 생기면 `make_figures.py` → `build_manuscript.py`로 PDF를 다시 만들고 10쪽 이내인지 확인한다. **두 원고의 숫자는 항상 같게 유지한다.** 새 실험은 심사위원이 요청할 때만 한다. |
+| ① **논문 투고(JPEE)** | `docs/paper/jpee/README.md`(0절 파일 두 개, 4절 투고 순서, 5절 노란 칸, 6절 입력표·커버레터), 11/30 검토 `docs/paper/jpee/REVIEW_2026-11-30.md` | 투고처는 JPEE로 정해졌다(다시 묻지 않는다). 사용자가 노란 칸 값을 가져오면 `jpee/PAPER_DRAFT_JPEE.md`의 `==…==`를 바꾸고 → `python docs/paper/jpee/build_jpee_docx.py`(심사용·최종본 함께 생성) → LibreOffice로 PDF 변환해 눈으로 확인 → `jpee/REFOUND_JPEE_PREVIEW.pdf`·`REFOUND_JPEE_FINAL_PREVIEW.pdf` 교체. 투고 단계는 `jpee/README.md` 4절을 한 단계씩 쉽게 안내하고, 화면 문구를 붙여 주면 그에 맞춰 돕는다. **심사용 파일에는 저자·학교 이름을 넣지 않는다.** JDCS 예비 원고를 고칠 일이 생기면 `make_figures.py` → `build_manuscript.py`로 PDF를 다시 만들고 10쪽 이내인지 확인한다. **두 원고의 숫자는 항상 같게 유지한다.** 새 실험은 심사위원이 요청할 때만 한다. |
 | ①-2 심사 결과 대응 | 위와 같음 + 사용자가 붙여 준 심사 의견 | 의견별로 원고를 고치고 ‘심사 의견 답변서’를 쓴다. JDCS 답변서 양식은 학회 자료실 ‘주요양식’에 있다(`dcs.or.kr`). 측정하지 않은 것을 요구받으면 만들지 말고 한계로 답하거나 사용자에게 추가 실험 여부를 묻는다. |
 | ② 발표 자료(필요할 때만) | `docs/presentation/final/README.md` | 최종보고 덱은 고치지 않는다(1절). 새 발표 자료가 필요하면 사용자 요청을 받아 새로 만든다. 기존 덱 아티팩트(`https://claude.ai/artifact/DsBPmugyoDJ7YLKdYD5G9B`)를 참고할 때는 `Artifact` 도구로 다시 읽는다. |
 | ③ Pi 시연·실기 확인 | `START_HERE.md` ‘확정한 시연 실행·종료 순서’ → `docs/guides/WINDOWS_HOTSPOT_GUIDE.md` → `docs/guides/PI_ACCEPTANCE_CHECKLIST.md` | 실행 7단계·종료 4단계는 바꾸지 않는다. 결과는 사용자가 붙여 준 출력·보고로만 기록한다. |
@@ -89,7 +89,7 @@
 
 **JPEE 원고 형식(실천공학교육논문지 투고 규정 2025-03-01, 국문 워드 양식)** — 대조표는 `docs/paper/jpee/README.md` 3절, 원문은 `docs/paper/jpee/template/`.
 - 워드 1단, 장 번호 `I.`·`A.`·`1)`, 국문 요약 500자·영문 요약 200단어 이내, Key Words는 영문 5개·알파벳순, 표·캡션(국문 줄 아래 영문 줄)·참고문헌은 영문, 참고문헌 10편 이상, 그림과 표는 참고문헌 뒤.
-- 캡스톤 개발 사례로 서술하되 **교육 효과(설문·성취도)를 만들어 넣지 않는다.** 설계 변경 내용은 루트 `README.md`의 ‘초기 계획 대비 현재 변경사항’ 표에 있는 사실만 쓴다. 심사용에는 학교·저자 이름을 넣지 않는다.
+- 캡스톤 개발 사례로 서술하되 **교육 효과(설문·성취도)를 만들어 넣지 않는다.** 설계 변경 내용은 루트 `README.md`의 ‘초기 계획 대비 현재 변경사항’ 표에 있는 사실만 쓴다. 1학기 정량 목표(분류 정확도 85%, 처리 시간 10초, 호출 30% 절감, 실시간 영상 25 fps)는 1학기 팀 보고서(`docs/project-history/reports/`) 값이며 출처는 `docs/paper/MANUSCRIPT_NUMBERS.md` 끝의 JPEE 절에 있다. 이동의 ‘가장자리 제외 94.0%’ 같은 사후 제외 수치는 JPEE 원고에서 뺐다(11/30). 심사용에는 학교·저자 이름을 넣지 않는다.
 - **중복 투고 금지:** JDCS와 JPEE에 동시에 내지 않는다. 사용자가 두 곳 모두 내려 하면 먼저 이 점을 알린다.
 
 **실험 결과 해석의 경계**
@@ -139,6 +139,12 @@
 
 ## 8. 최근 작업 기록 (최신순, 요약)
 
+- **11/30 JPEE 원고 심사 관점 검토·보완:**
+  - 사용자 요청: 규격에 맞는지, 너무 길거나 필요 없는 내용이 없는지, 처음 보는 심사위원처럼 검토해 고칠 것은 고치기. 노란 칸 채우기 등 기존 다음 작업은 다음 세션부터 한다고 했다.
+  - 결과: 규격은 맞았다(참고문헌 [15] OpenAI 주소를 CLI 문서에서 일반 API 문서로 바꿈 — JDCS [12]·`REFERENCES.bib`도, JDCS PDF 10쪽 유지). 분량은 적정했고 사후 제외 수치(94.0%), 중복 문장, 현장 미확인 기능(메일 알림) 문장을 정리했다.
+  - 심사 시뮬레이션의 가장 큰 지적(학술지 범위, 캡스톤 목표 검증)에 맞춰 제목에 ‘학부 캡스톤디자인 사례’를 붙이고, III-A를 1학기 목표·PC 시험 → 2학기 Pi 이식 순으로 다시 쓰고, VI-F ‘설계 목표 대비 결과’와 표 8(정확도·처리 시간 달성, 호출 절감 미달, 25 fps 미평가)을 넣었다. 측정값은 바꾸지 않았다.
+  - 생성기가 마지막 표 뒤 빈 문단 때문에 빈 쪽을 만들던 문제를 고쳤다. 심사용 17쪽, 최종본 19쪽. 보고서 `docs/paper/jpee/REVIEW_2026-11-30.md`.
+  - JPEE 18권 1호에서 교수님 영문 이름·약력을 찾아 보고서 7절에만 적었다(원고의 노란 칸은 그대로).
 - **11/29 지침 파일 통합:** 사용자 제안으로 `AGENTS.md`를 `CLAUDE.md`로 이름을 바꿔 지침 파일을 하나로 합쳤다(잠시 두었던 표지용 `CLAUDE.md`는 없앴다). 다른 문서의 `AGENTS.md` 언급도 고쳤다. 과거 기록 파일 이름 `docs/handoff/AGENTS_HISTORY.md`와 `docs/records/`의 옛 검증 기록은 당시 이름 그대로 둔다.
 - **11/29 `main` 반영과 새 세션 안내:** 사용자 요청으로 11/29 작업 전체를 [PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)으로 `main`에 rebase 반영했다. 사용자가 다음 세션을 “CLAUDE.md 보고 시작하자”로 시작하겠다고 해서 2절에 첫 답 예시를 넣었다.
 - **11/29 투고처 JPEE 확정 · 최종본 보충:**
