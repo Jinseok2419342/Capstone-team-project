@@ -10,13 +10,13 @@ Design and Implementation of an Event-Based Lost-Item Management System Using a 
 
 장진석<sup>1</sup>, 권기원<sup>1</sup>, 강환수<sup>2*</sup>
 
-<sup>1</sup>동양미래대학교 인공지능소프트웨어학과, 학부생, <sup>2</sup>동양미래대학교 인공지능소프트웨어학과, ==교수==
+<sup>1</sup>동양미래대학교 인공지능소프트웨어학과, 학부생, <sup>2</sup>동양미래대학교 인공지능소프트웨어학과, 교수
 
 Jinseok Jang<sup>1</sup>, ==Giwon Kwon==<sup>1</sup>, ==Hwansoo Kang==<sup>2*</sup>
 
 <sup>1</sup>Undergraduate Student, ==Department of Artificial Intelligence Software==, Dongyang Mirae University, Seoul, Korea
 
-<sup>2</sup>==Professor==, ==Department of Artificial Intelligence Software==, Dongyang Mirae University, Seoul, Korea
+<sup>2</sup>Professor, ==Department of Artificial Intelligence Software==, Dongyang Mirae University, Seoul, Korea
 
 <sup>*</sup>Corresponding Author, E-mail: ==교수님 전자우편==
 
@@ -362,6 +362,10 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 <관심분야> ==관심분야==
 
 **강 환 수 (==Hwansoo Kang==)_==정회원==**  
-==20XX년 X월：OO대학교 OO학과 박사==  
-==20XX년 X월== ~ 현재：동양미래대학교 인공지능소프트웨어학과 ==교수==  
-<관심분야> ==관심분야==
+1992년 ~ 1998년：삼성에스디에스  
+1988년：서울대학교 계산통계학과(학사)  
+1991년：서울대학교 계산통계학과(이학석사)  
+2002년：서울대학교 전기컴퓨터공학부(공학박사수료)  
+2009년 ~ 2010년：Indiana University - Purdue University Indianapolis(IUPUI) 초빙연구원  
+1998년 ~ 현재：동양미래대학교 인공지능소프트웨어학과 교수  
+<관심분야> ==컴퓨터교육, 인공지능교육, 객체지향, 프로그래밍언어==
