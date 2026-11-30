@@ -8,7 +8,7 @@
 | 현재 Pi 시연 준비 재개 | [Windows 핫스팟 실행·종료](guides/WINDOWS_HOTSPOT_GUIDE.md) → [실기 결과·남은 항목](guides/PI_ACCEPTANCE_CHECKLIST.md) |
 | 새 카드에 처음부터 설치 | [새 SD 시작 안내](guides/FRESH_SD_START.md) |
 | 논문 투고(실천공학교육논문지) | [논문 작업 안내](paper/README.md) → [JPEE 투고 안내(투고 순서·저자 정보·노란 칸)](paper/jpee/README.md) |
-| 최종보고 발표 (10/27 연습, 11/03 발표) | [최종보고 발표 자료](presentation/final/README.md) — 완성된 덱과 원본 |
+| 최종보고 발표 자료(11/03 발표 끝) | [최종보고 발표 자료](presentation/final/README.md) — 완성된 덱과 원본 |
 | 학교에서 시연 | [시연 준비](presentation/FINAL_DEMO_GUIDE.md) |
 | 다시 실험할 때만 | [실험 안내](paper/EXPERIMENT_GUIDE.md)(10/25 완료, 주의점 포함) |
 
