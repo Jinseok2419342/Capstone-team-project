@@ -6,11 +6,11 @@ An Event-Triggered Scene Change Detection and Selective Multimodal Inference Sys
 
 ## [요    약]
 
-분실물 보관대를 자동으로 관리하려면 물품의 종류뿐 아니라 물품이 놓이고 옮겨지고 치워지는 상태 변화를 기록해야 한다. 본 연구는 Raspberry Pi 4(2 GB)와 카메라로 보관대의 상태 변화를 사건 단위로 감지하고, 의미 판단이 필요한 사건에만 외부 시각언어모델을 호출하는 분실물 관리 시스템을 제안한다. 장치는 장면이 안정된 뒤에만 영상 정합과 조명 보정을 거쳐 전후 영상을 비교하고, 기존 물품과의 대응으로 등록·이동·제거를 구분한다. 새 물품과 모호한 제거는 전후 이미지 최대 4장으로 외부 모델에 묻고, 관찰은 원격 요청 전에 먼저 저장한다. 물품 10종으로 각 동작을 10회씩 반복한 실험에서 얇은 줄이어폰은 한 번도 등록되지 않았고, 나머지 9종의 동작 270회 중 244회(90.4%)가 올바르게 기록되었다. 외부 모델은 등록된 물품의 95.2%에서 이름과 분류를 맞혔으며, 손을 뗀 뒤 이름이 표시되기까지 중앙값 7.8초가 걸렸다.
+분실물 보관대를 자동으로 관리하려면 물품의 종류뿐 아니라 물품이 놓이고 옮겨지고 치워지는 상태 변화를 기록해야 한다. 본 연구는 Raspberry Pi 4(2 GB)와 카메라로 보관대의 상태 변화를 사건 단위로 감지하고, 의미 판단이 필요한 사건에만 외부 시각언어모델을 호출하는 분실물 관리 시스템을 제안한다. 장치는 장면이 안정된 뒤에만 영상 정합과 조명 보정을 거쳐 전후 영상을 비교하고, 기존 물품과의 대응으로 등록·이동·제거를 구분한다. 새 물품과 모호한 제거는 전후 이미지 최대 4장으로 외부 모델에 묻고, 관찰은 원격 요청 전에 먼저 저장한다. 물품 10종으로 각 동작을 10회씩 반복한 실험에서 얇은 줄이어폰은 한 번도 등록되지 않았고, 나머지 9종의 동작 270회 중 244회(90.4%)가 올바르게 기록되었다. 외부 모델은 등록된 물품의 95.2%에서 이름과 분류를 맞혔으며, 손을 뗀 뒤 이름이 기록되기까지 중앙값 7.8초가 걸렸다.
 
 ## [Abstract]
 
-Managing a lost-and-found shelf requires recording when items are placed, moved, and taken away, not only what they are. This paper presents a lost-item management system that detects these state changes as events on a Raspberry Pi 4 (2 GB) with a camera and calls an external vision-language model only for events that need semantic judgment. The device compares before-and-after images only after the scene has stabilized, using image alignment and illumination compensation, and distinguishes placement, movement, and removal by matching changes with registered items. New items and ambiguous removals are sent to the model with up to four images, and each observation is stored before the remote call. In an experiment with ten items and ten repetitions of each action, a thin wired earphone was never registered, while 244 of 270 actions on the other nine items (90.4%) were recorded correctly. The model named and categorized 95.2% of the registered items correctly, and the median time from the hand action to the displayed name was 7.8 s.
+Managing a lost-and-found shelf requires recording when items are placed, moved, and taken away, not only what they are. This paper presents a lost-item management system that detects these state changes as events on a Raspberry Pi 4 (2 GB) with a camera and calls an external vision-language model only for events that need semantic judgment. The device compares before-and-after images only after the scene has stabilized, using image alignment and illumination compensation, and distinguishes placement, movement, and removal by matching changes with registered items. New items and ambiguous removals are sent to the model with up to four images, and each observation is stored before the remote call. In an experiment with ten items and ten repetitions of each action, a thin wired earphone was never registered, while 244 of 270 actions on the other nine items (90.4%) were recorded correctly. The model named and categorized 95.2% of the registered items correctly, and the median time from the hand action to the recorded name was 7.8 s.
 
 색인어 : 엣지 컴퓨팅, 장면 변화 감지, 시각언어모델, 분실물 관리, 라즈베리 파이
 
@@ -85,7 +85,7 @@ Raspberry Pi 4(2 GB)에서 모든 프레임에 딥러닝 객체 탐지기를 실
 
 ## 3-4 관리 기능
 
-관리자 웹 화면은 그림 2와 같이 실시간 카메라 영상, 보관 물품 목록, 확인 필요 물품과 활동 이력을 제공한다. 등록된 물품은 보관 중, 기한 임박, 회수, 폐기 상태로 관리되며 분류별 기본 보관 기한은 귀중품 90일, 일반 60일, 음식 1일이다. 이 기한은 법정 기간이 아니라 본 시스템의 운영 정책이며 관리자가 물품별로 수정할 수 있다. 기한이 임박하거나 지난 물품은 관리자 화면에 표시하고 설정한 경우 전자우편으로도 알리며, 관리자는 물품 정보 수정, 회수·폐기·복원, 감지 제외를 처리한다. 영상에서 사라진 물품의 회수 처리는 시스템상의 상태 전환이며 실제 소유자 반환을 증명하지는 않는다. 그림 2(a)의 대시보드는 추적 중인 물품의 영역을 실시간 영상 위에 표시하고 자동 확정하지 않은 물품을 확인 필요 목록에 모으며, 그림 2(b)의 목록은 외부 모델이 붙인 이름·분류와 분류별 보관 기한을 보여 준다.
+관리자 웹 화면은 그림 2와 같이 실시간 카메라 영상, 보관 물품 목록, 확인 필요 물품과 활동 이력을 제공한다. 등록된 물품은 보관 중, 기한 만료, 회수, 폐기 상태로 관리되며 분류별 기본 보관 기한은 귀중품 90일, 일반 60일, 음식 1일이다. 이 기한은 법정 기간이 아니라 본 시스템의 운영 정책이며 관리자가 물품별로 수정할 수 있다. 기한이 임박하거나 지난 물품은 관리자 화면에 표시하고 설정한 경우 전자우편으로도 알리며, 관리자는 물품 정보 수정, 회수·폐기·복원, 감지 제외를 처리한다. 영상에서 사라진 물품의 회수 처리는 시스템상의 상태 전환이며 실제 소유자 반환을 증명하지는 않는다. 그림 2(a)의 대시보드는 추적 중인 물품의 영역을 실시간 영상 위에 표시하고 자동 확정하지 않은 물품을 확인 필요 목록에 모으며, 그림 2(b)의 목록은 외부 모델이 붙인 이름·분류와 분류별 보관 기한을 보여 준다.
 
 ![그림 2 관리자 화면](manuscript/figures/figure-2.jpg)
 
@@ -123,7 +123,7 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 \tag{2}
 \]
 
-초점 변화와 미세 진동은 기존 물체의 윤곽 주변에 띠 모양의 차이를 남긴다. 이를 줄이기 위해 두 영상에서 함께 나타나는 경계 화소를 변화 후보에서 제외한다. 이후 \(D(x)\)를 임계값 24로 이진화하고 3×3 열림, 9×9 닫힘, 5×5 팽창을 차례로 적용한다. 연결 성분은 면적과 밀도에 따라 일반형, 작은 조밀형, 긴 세장형으로 나누어 걸러 내고 가까운 상자를 병합하며, 최소 면적은 1,800화소이다. 변화 영역이 화면의 42%를 넘으면 전역 변화로 보고 사건을 억제하며, 테두리의 가는 변화와 색차가 작은 그림자 후보도 제외한다. 그림 4는 이 절차를 나타낸다.
+초점 변화와 미세 진동은 기존 물체의 윤곽 주변에 띠 모양의 차이를 남긴다. 이를 줄이기 위해 두 영상에 함께 있는 경계 부근의 차이만으로 이루어진 후보는 제외한다. 이후 \(D(x)\)를 임계값 24로 이진화하고 3×3 열림, 9×9 닫힘, 5×5 팽창을 차례로 적용한다. 연결 성분은 면적과 밀도에 따라 일반형, 작은 조밀형, 긴 세장형으로 나누어 걸러 내고 가까운 상자를 병합하며, 일반형의 최소 면적은 1,800화소이다. 변화 영역이 화면의 42%를 넘으면 전역 변화로 보고 사건을 억제하며, 화면 테두리에 걸친 가는 띠나 작거나 성긴 변화와 바닥 질감이 유지되고 색차가 작은 그림자 후보도 제외한다. 그림 4는 이 절차를 나타낸다.
 
 ![그림 4 변화 후보 처리](manuscript/figures/figure-4.jpg)
 
@@ -140,7 +140,7 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 
 등록과 제거 검증 사건에서는 후보 영역의 전후 확대 이미지 2장과 후보 상자를 표시한 전후 전체 장면 2장, 최대 4장을 외부 모델에 보낸다. 확대 이미지는 원본 해상도에서 잘라 JPEG (joint photographic experts group) 품질 88로, 전체 장면은 폭 960화소, 품질 72로 부호화한다. 각 이미지 앞에는 ‘전체 장면·변화 전(BEFORE)’과 같은 라벨을 붙여 순서와 역할을 명시한다. 프롬프트는 전체 장면에서 변화 방향을 먼저 확인한 뒤 확대 이미지로 물품을 식별하도록 판단 순서를 정하고, 손·그림자·빛과 원래 있던 물건을 새 물품으로 보지 않도록 지시한다. 두 증거의 결론이 다르거나 새 물품이 분명하지 않으면 불확실로 답하게 한다.
 
-응답은 표 3의 항목으로 구성된 JSON (JavaScript object notation) 스키마로 제한하며, OpenAI는 strict 모드의 구조화 출력을, Gemini는 JSON 스키마 응답 형식을 사용한다. 장치는 생성이 정상 종료되지 않았거나 값의 형식과 범위가 맞지 않는 응답을 불확실로 처리한다. 분류는 음식·음료를 음식, 지갑과 고가 전자기기를 귀중품, 그 밖을 일반으로 정의하고, 일반으로 응답된 물품이라도 추정 가격이 10만 원 이상이면 귀중품으로 보정한다.
+응답은 표 3의 항목으로 구성된 JSON (JavaScript object notation) 스키마로 제한하며, OpenAI는 strict 모드의 구조화 출력을, Gemini는 JSON 스키마 응답 형식을 사용한다. 장치는 생성이 정상 종료되지 않았거나 값의 형식과 범위가 맞지 않는 응답을 자동 확정에 쓰지 않는다. 분류는 음식·음료를 음식, 지갑과 고가 전자기기를 귀중품, 그 밖을 일반으로 정의하고, 일반으로 응답된 물품이라도 추정 가격이 10만 원 이상이면 귀중품으로 보정한다.
 
 **표 3. 외부 모델 응답 항목**  
 **Table 3. Fields of the external model response**
@@ -256,7 +256,7 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 
 ## 6-3 물품이 아닌 변화
 
-손을 넣었다 빼는 동작에서는 카메라의 초점·화이트밸런스 조정으로 보이는 화면 변화가 잠시 나타났으나, 장면이 안정된 뒤에만 비교하므로 사건이 생성되지 않았다. 형광등의 점등 변화와 그림자 조건에서도 잘못된 기록은 관찰되지 않았다. 1시간 무인 감시에서 잘못 생성된 기록은 0건이었으며, 0건 관측에 대한 포아송 분포의 95% 단측 상한은 시간당 3.0건이다. 무변화 조건의 반복 횟수를 기록하지 않았으므로, 이 결과는 오탐률이 아니라 관찰한 범위에서 오탐이 없었다는 의미로 한정한다. 또한 보관판이 사람의 동선에서 떨어진 자리였으므로, 사람이 자주 지나가는 장소에서는 그림자와 가림의 영향을 따로 평가해야 한다.
+손을 넣었다 빼는 동작에서는 카메라의 초점·화이트밸런스 조정으로 보이는 화면 변화가 잠시 나타났으나, 장면이 안정된 뒤에만 비교하므로 사건이 생성되지 않았다. 형광등의 점등 상태를 바꾼 뒤 장면이 안정되도록 둔 경우와 그림자 조건에서도 잘못된 기록은 관찰되지 않았다. 1시간 무인 감시에서 잘못 생성된 기록은 0건이었으며, 0건 관측에 대한 포아송 분포의 95% 단측 상한은 시간당 3.0건이다. 무변화 조건의 반복 횟수를 기록하지 않았으므로, 이 결과는 오탐률이 아니라 관찰한 범위에서 오탐이 없었다는 의미로 한정한다. 또한 보관판이 사람의 동선에서 떨어진 자리였으므로, 사람이 자주 지나가는 장소에서는 그림자와 가림의 영향을 따로 평가해야 한다.
 
 ## 6-4 외부 모델의 인식과 호출
 
@@ -284,7 +284,7 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 
 ## 6-5 처리 시간과 처리 속도
 
-표 8은 보조 구간에서 측정한 처리 시간과 처리 속도이다. 마지막 움직임부터 물품 기록이 생성되기까지는 중앙값 4.74초(범위 4.53–5.01초)였다. 이 중 4.2초는 손이 빠진 뒤 장면 안정을 확인하기 위한 의도된 대기이므로, 정합·비교·저장에 걸린 시간은 약 0.5초이다. 기록 생성부터 외부 모델의 결과가 반영되기까지는 중앙값 4.20초였으나 최대 19.77초까지 길어졌다. 가장 긴 두 경우는 다른 원격 작업과 처리 시간이 겹친 경우로, 하나의 작업자가 요청을 차례로 처리하므로 사건이 몰리면 대기 시간이 더해진다. 손을 뗀 시점부터 관리자 화면에 이름과 분류가 표시되기까지는 중앙값 7.82초(범위 6.97–11.78초)였다.
+표 8은 보조 구간에서 측정한 처리 시간과 처리 속도이다. 마지막 움직임부터 물품 기록이 생성되기까지는 중앙값 4.74초(범위 4.53–5.01초)였다. 이 중 4.2초는 손이 빠진 뒤 장면 안정을 확인하기 위한 의도된 대기이므로, 정합·비교·저장에 걸린 시간은 약 0.5초이다. 기록 생성부터 외부 모델의 결과가 반영되기까지는 중앙값 4.20초였으나 최대 19.77초까지 길어졌다. 가장 긴 두 경우는 다른 원격 작업과 처리 시간이 겹친 경우로, 하나의 작업자가 요청을 차례로 처리하므로 사건이 몰리면 대기 시간이 더해진다. 손을 뗀 시점부터 이름과 분류가 반영되기까지는 중앙값 7.82초(범위 6.97–11.78초)였으며, 관리자 화면은 주기적으로 갱신되므로 화면에 나타나는 시점은 이보다 늦을 수 있다.
 
 **표 8. 처리 시간과 처리 속도(보조 구간)**  
 **Table 8. Latency and throughput (auxiliary segment)**
@@ -309,7 +309,7 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 
 본 논문은 Raspberry Pi 4와 고정 카메라로 분실물 보관대의 상태 변화를 사건 단위로 감지하고, 의미 판단이 필요한 사건에만 외부 시각언어모델을 적용하는 분실물 관리 시스템을 제안하였다. 안정 장면 상태기계, 영상 정합, 조명 보정과 기존 물품 대응으로 등록·이동·제거를 구분하고, 새 물품과 모호한 제거에만 전후 이미지 최대 4장과 JSON 스키마 응답 형식으로 의미 정보를 보완하였다. 관찰을 원격 응답보다 먼저 저장하고 기준에 맞지 않는 응답은 관리자 확인으로 남겨, 외부 모델의 지연과 오류가 기록 손실로 이어지지 않게 하였다.
 
-실제 보관대에서 물품 10종으로 등록·이동·제거를 각 10회 반복한 결과, 얇은 줄이어폰을 제외한 9종의 270회 중 90.4%가 올바르게 기록되었고 외부 모델의 이름·분류 정확도는 95.2%였다. 손을 뗀 뒤 이름이 표시되기까지는 중앙값 7.8초가 걸렸으며, 장치는 초당 약 6프레임을 분석하면서 관리 서비스를 함께 운영하였다. 손·조명·그림자 변화와 1시간 무인 감시에서는 잘못된 기록이 관찰되지 않았다. 반면 굴러서 외형이 바뀌는 물품의 이동, 바닥과 대비가 작은 얇은 물품, 화각 가장자리에서는 실패가 집중되었다.
+실제 보관대에서 물품 10종으로 등록·이동·제거를 각 10회 반복한 결과, 얇은 줄이어폰을 제외한 9종의 270회 중 90.4%가 올바르게 기록되었고 외부 모델의 이름·분류 정확도는 95.2%였다. 손을 뗀 뒤 이름이 반영되기까지는 중앙값 7.8초가 걸렸으며, 장치는 초당 약 6프레임을 분석하면서 관리 서비스를 함께 운영하였다. 손·조명·그림자 변화와 1시간 무인 감시에서는 잘못된 기록이 관찰되지 않았다. 반면 굴러서 외형이 바뀌는 물품의 이동, 바닥과 대비가 작은 얇은 물품, 화각 가장자리에서는 실패가 집중되었다.
 
 향후에는 제거와 등록이 함께 생긴 경우 두 영역을 외부 모델로 비교해 같은 물품의 이동을 복원하고, 얇은 물품을 위해 대비가 높은 바닥판과 적응적 최소 면적을 검토한다. 또한 여러 장소와 평가자로 실험을 확장하여 무변화 조건의 반복 횟수와 장치 온도를 함께 기록하고, 배경 차감 방법과의 비교를 수행할 계획이다.
 

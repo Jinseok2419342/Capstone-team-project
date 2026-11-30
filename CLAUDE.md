@@ -13,7 +13,7 @@
 | 앱·Pi 설치 | 완성. 9/22 설치본 그대로 사용(9/30 이후 앱 코드 변경 없음) | `README.md`, `docs/guides/` |
 | 10/25 실험 | 끝. **논문 숫자의 유일한 원본** | `docs/paper/RESULTS_2026-10-25.md`, 숫자별 출처 `docs/paper/MANUSCRIPT_NUMBERS.md` |
 | 중간보고(10/13)·최종보고(11/03) | 끝(발표·영상 촬영 모두 완료) | `docs/presentation/` |
-| **논문 — 실천공학교육논문지(JPEE), 투고처** | 학회 규정·워드 양식에 맞춘 원고. **심사용 워드**(저자 정보 없음, 지금 낼 파일)와 **최종본 워드**(저자·소속·교신저자, 감사의 글, 저자 소개·사진 칸, 게재 확정 뒤 낼 파일)를 한 원고에서 함께 만든다. 최종본의 확인 안 된 값은 노란색(`==…==`) | 심사용 `docs/paper/REFOUND_JPEE_MANUSCRIPT.docx`(17쪽), 최종본 `docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx`(19쪽), 원고 `docs/paper/jpee/PAPER_DRAFT_JPEE.md`, 투고 순서·노란 칸·입력표 `docs/paper/jpee/README.md` 4–6절, 심사 관점 검토 `docs/paper/jpee/REVIEW_2026-11-30.md`, 양식 `docs/paper/jpee/template/` |
+| **논문 — 실천공학교육논문지(JPEE), 투고처** | 학회 규정·워드 양식에 맞춘 원고. **심사용 워드**(저자 정보 없음, 지금 낼 파일)와 **최종본 워드**(저자·소속·교신저자, 감사의 글, 저자 소개·사진 칸, 게재 확정 뒤 낼 파일)를 한 원고에서 함께 만든다. 최종본의 확인 안 된 값은 노란색(`==…==`) | 심사용 `docs/paper/REFOUND_JPEE_MANUSCRIPT.docx`(18쪽), 최종본 `docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx`(19쪽), 원고 `docs/paper/jpee/PAPER_DRAFT_JPEE.md`, 투고 순서·노란 칸·입력표 `docs/paper/jpee/README.md` 4–6절, 심사 관점 검토 `docs/paper/jpee/REVIEW_2026-11-30.md`, 양식 `docs/paper/jpee/template/` |
 | 예비 원고 — 디지털콘텐츠학회논문지(JDCS) | 공식 양식(2026년 7월 HWP)에 맞춘 원고와 근사 PDF 10쪽. JPEE에서 게재 불가가 날 때만 쓴다(HWP 이식 필요) | 원고 `docs/paper/PAPER_DRAFT_JDCS.md`, PDF `docs/paper/REFOUND_FULL_MANUSCRIPT.pdf`, `REVISION_STATUS.md`, 양식 `docs/paper/template/` |
 
 두 원고는 **같은 연구·같은 숫자**다. **JDCS에는 동시에 내지 않는다(중복 투고).** JPEE에서 게재 불가가 난 뒤 JDCS에 내는 것은 된다.
@@ -143,7 +143,8 @@
   - 사용자 요청: 규격에 맞는지, 너무 길거나 필요 없는 내용이 없는지, 처음 보는 심사위원처럼 검토해 고칠 것은 고치기. 노란 칸 채우기 등 기존 다음 작업은 다음 세션부터 한다고 했다.
   - 결과: 규격은 맞았다(참고문헌 [15] OpenAI 주소를 CLI 문서에서 일반 API 문서로 바꿈 — JDCS [12]·`REFERENCES.bib`도, JDCS PDF 10쪽 유지). 분량은 적정했고 사후 제외 수치(94.0%), 중복 문장, 현장 미확인 기능(메일 알림) 문장을 정리했다.
   - 심사 시뮬레이션의 가장 큰 지적(학술지 범위, 캡스톤 목표 검증)에 맞춰 제목에 ‘학부 캡스톤디자인 사례’를 붙이고, III-A를 1학기 목표·PC 시험 → 2학기 Pi 이식 순으로 다시 쓰고, VI-F ‘설계 목표 대비 결과’와 표 8(정확도·처리 시간 달성, 호출 절감 미달, 25 fps 미평가)을 넣었다. 측정값은 바꾸지 않았다.
-  - 생성기가 마지막 표 뒤 빈 문단 때문에 빈 쪽을 만들던 문제를 고쳤다. 심사용 17쪽, 최종본 19쪽. 보고서 `docs/paper/jpee/REVIEW_2026-11-30.md`.
+  - 생성기가 마지막 표 뒤 빈 문단 때문에 빈 쪽을 만들던 문제를 고쳤다. 보고서 `docs/paper/jpee/REVIEW_2026-11-30.md`.
+  - **2차 정밀 검토(사용자 요청 “더 깊게, 억지 수정은 말고”):** 기술 서술을 코드와 한 문장씩, 숫자 137개를 원본과, 참고문헌 [10]–[12]를 학회 원문과 대조했다. 고친 것: 개발 시기(1차 때 넣은 “2학기에 Pi 이식” → 여름방학, 9월 현황보고 근거), 물품 상태(기한 임박 → 기한 만료, `store.py`), 처리 시간 7.82초의 기준점(화면 표시 → 반영·저장, 대시보드는 5초 주기 갱신), 최소 면적·경계·그림자 서술(코드대로), 응답 오류 처리 표현, VI-G 설계 판단 근거(9월 현황보고대로), 신뢰구간의 독립 가정, 영문 요약 문법, Δ 기호 표시 오류. JDCS 원고도 같은 사실 오류를 고쳤다(10쪽 유지). 심사용 18쪽(참고문헌 2편이 넘어감, 내용은 깎지 않음), 최종본 19쪽. 보고서 8절.
   - JPEE 18권 1호에서 교수님 영문 이름·약력을 찾아 보고서 7절에만 적었다(원고의 노란 칸은 그대로).
 - **11/29 지침 파일 통합:** 사용자 제안으로 `AGENTS.md`를 `CLAUDE.md`로 이름을 바꿔 지침 파일을 하나로 합쳤다(잠시 두었던 표지용 `CLAUDE.md`는 없앴다). 다른 문서의 `AGENTS.md` 언급도 고쳤다. 과거 기록 파일 이름 `docs/handoff/AGENTS_HISTORY.md`와 `docs/records/`의 옛 검증 기록은 당시 이름 그대로 둔다.
 - **11/29 `main` 반영과 새 세션 안내:** 사용자 요청으로 11/29 작업 전체를 [PR #26](https://github.com/Jinseok2419342/Capstone-team-project/pull/26)으로 `main`에 rebase 반영했다. 사용자가 다음 세션을 “CLAUDE.md 보고 시작하자”로 시작하겠다고 해서 2절에 첫 답 예시를 넣었다.

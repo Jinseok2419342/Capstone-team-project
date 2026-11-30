@@ -69,7 +69,8 @@ MATH_WORDS = {'\\ell': 'ℓ', '\\Delta': 'Δ', '\\tau': 'τ'}
 def add_math(par, expr, size):
     """Inline symbols such as t_r-t_m: italic letters with subscripts."""
     for src, dst in MATH_WORDS.items():
-        expr = expr.replace(src, dst)
+        # In LaTeX the space after a control word only ends the word (\Delta a = Δa).
+        expr = re.sub(re.escape(src) + r'(?![A-Za-z])\s*', dst, expr)
     expr = expr.replace('-', ' − ')
     for token in re.findall(r'[A-Za-zℓΔτ]_[A-Za-z0-9]|.', expr):
         if len(token) == 3 and token[1] == '_':
