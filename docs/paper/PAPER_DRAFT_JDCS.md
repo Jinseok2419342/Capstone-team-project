@@ -337,7 +337,7 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 
 [11] SQLite, Write-Ahead Logging [Internet]. Available: https://www.sqlite.org/wal.html.
 
-[12] OpenAI, Create a Model Response [Internet]. Available: https://developers.openai.com/api/reference/cli/resources/responses/methods/create.
+[12] OpenAI, Create a Model Response [Internet]. Available: https://developers.openai.com/api/reference/resources/responses/methods/create.
 
 [13] Google, Image Understanding, Gemini API Documentation [Internet]. Available: https://ai.google.dev/gemini-api/docs/image-understanding.
 
