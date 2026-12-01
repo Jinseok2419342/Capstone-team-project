@@ -38,7 +38,7 @@
 2. **(사용자, 투고 전) 권기원 영문 이름 철자 확인** — 투고 화면에 넣으므로 투고 전에 확인한다(`START_HERE.md` 표 1번).
 3. **KCI 유사도 검사** — 사용자가 <https://www.kci.go.kr> 에 따로 가입 → ‘논문유사도검사’ → **심사용 워드**를 올리고 결과 확인서를 PDF로 저장한다. 투고 필수 서류다(규정 2조 6항).
 4. **온라인 투고(사용자 계정)** — <https://journal.kipee.or.kr> ‘논문투고하기’. 저자 3명(6절 입력표, 교신저자 교수님 hskang@dongyang.ac.kr), 심사용 워드·유사도 결과 PDF·저작권 활용 동의서, 커버레터(이해 상충 문구). 공동저자 계정을 요구하거나 동의서에 공동저자 서명이 필요하면 그때 사용자에게 알린다(권기원은 규정상 가입 의무 없음).
-5. **(언제든) 남은 노란 칸 채우기** — 사용자가 값을 가져오면 원고의 `==…==`를 바꾸고(확정되면 `==`도 지움) 다시 빌드한다(3절 ①). 번호별 목록은 `START_HERE.md` ‘채워야 할 값들’ 표 하나로 관리한다. 남은 4칸: 권기원 영문 이름, 두 학생 회원 등급(장진석은 학생회원으로 가입함 — 회비 납부 뒤 확정), 권기원 관심분야. 추측해서 채우지 않는다. 장진석 관심분야는 사용자가 정한 문구(“자율형 멀티 AI 에이전트, 컴퓨터 비전, 엣지 컴퓨팅, 멀티모달 응용”)이며 다시 바꾸자고 하지 않는다. 사진(세 사람 모두 반영 끝)을 바꿀 일이 생기면 교수님 사진과 같은 비율(398:472)의 JFIF jpg로 `docs/paper/jpee/photos/`에 두고 저자 소개 블록 첫 줄에 `![사진](photos/파일.jpg)`를 적는다(비율 조정·자르기는 사용자 허락. 머리가 위 끝에 닿으면 아래를 조금 자르고 양옆 배경을 늘린다).
+5. **(언제든) 남은 노란 칸 채우기** — 사용자가 값을 가져오면 원고의 `==…==`를 바꾸고(확정되면 `==`도 지움) 다시 빌드한다(3절 ①). 번호별 목록은 `START_HERE.md` ‘채워야 할 값들’ 표 하나로 관리한다. 남은 4칸: 권기원 영문 이름, 두 학생 회원 등급(장진석은 학생회원으로 가입함 — 회비 납부 뒤 확정. 권기원은 투고·심사에는 가입이 필요 없지만, 실제 게재 논문 24편(18권 3·5호, 12/1 확인)의 저자 소개 50명은 모두 정회원 39·종신회원 7·학생회원 4로 표기됐고 비회원 표기는 없었다. 게재 확정 뒤 학회에 비회원 표기를 묻거나 그때 가입한다), 권기원 관심분야. 추측해서 채우지 않는다. 장진석 관심분야는 사용자가 정한 문구(“자율형 멀티 AI 에이전트, 컴퓨터 비전, 엣지 컴퓨팅, 멀티모달 응용”)이며 다시 바꾸자고 하지 않는다. 사진(세 사람 모두 반영 끝)을 바꿀 일이 생기면 교수님 사진과 같은 비율(398:472)의 JFIF jpg로 `docs/paper/jpee/photos/`에 두고 저자 소개 블록 첫 줄에 `![사진](photos/파일.jpg)`를 적는다(비율 조정·자르기는 사용자 허락. 머리가 위 끝에 닿으면 아래를 조금 자르고 양옆 배경을 늘린다).
 6. (투고 뒤) 심사 결과 대응 — 의견별 원고 수정과 답변서. 예상 질의와 답할 방향은 `REVIEW_2026-11-30.md` 5절.
 7. (게재 확정 뒤) 최종본 제출 — 남은 노란 칸을 채우고 노란 표시를 지운 최종본 워드. 게재료는 교신저자 청구(6쪽까지 20만 원, 쪽당 3만 원, 지원기관 추가 요금 없음). 투고 단계에서 드는 돈은 회비뿐이고 심사료는 0원(규정 6조).
 8. (선택) Pi 남은 시험: 핫스팟 자동 연결, 정상 종료 후 전원 재인가, 랜선 없이 영상과 AI가 돌아오는지. (게재 불가일 때만) JDCS 예비 원고를 HWP로 옮겨 투고.
@@ -48,8 +48,8 @@
 사용자는 보통 **“CLAUDE.md 보고 시작하자”**라고 말한다(예전 문구 “AGENT.md, START_HERE.md 읽고 시작하자”도 같은 뜻). 이 파일과 [`START_HERE.md`](START_HERE.md)만 읽으면 시작할 수 있게 써 두었다. 이 파일은 세션에 자동으로 불러와지므로, 사용자용 안내인 `START_HERE.md`를 이어서 읽는다.
 
 1. **최신인지 확인한다.** `git fetch origin` 후 `git log --oneline -5 origin/main`과 `git branch -r`을 본다.
-   - 2026-12-01 기준 모든 작업이 `main`에 들어 있다(마지막은 [PR #34](https://github.com/Jinseok2419342/Capstone-team-project/pull/34): 회원가입 완료 기록과 ‘다음 세션은 회비 납부부터’ 안내. 그 앞 [PR #32](https://github.com/Jinseok2419342/Capstone-team-project/pull/32)가 교수님 답·사진, [PR #33](https://github.com/Jinseok2419342/Capstone-team-project/pull/33)이 이 파일 다듬기). 확인 방법: `main`의 `START_HERE.md` ‘앞으로 할 일’ 1번이 ‘학회 회비 내기’이면 된다.
-   - 다른 `origin/claude/…` 브랜치에 `main`에 없는 커밋이 있는지는 **`git cherry origin/main origin/<브랜치>`**로 본다. `+`로 시작하는 줄이 `main`에 없는 커밋이다(rebase로 머지돼 해시가 달라도 내용이 같으면 `-`로 나온다). `git diff --stat origin/main <브랜치>`는 `main`이 앞서 있는 차이까지 보여 주므로 판단에 쓰지 않는다. 12/1 기준 남아 있는 브랜치(`busy-goodall-j5thdf`, `busy-goodall-j5thdf-main`, `gracious-ramanujan-bfolt8`, `gracious-fermat-mt1p09`, `…-main`, `…-main2`, `…-main3`, `gracious-thompson-oi88xh`, `gracious-thompson-oi88xh-main`, `gracious-thompson-oi88xh-main2`)는 모두 반영이 끝나 `+`가 0개다. 무시한다. `+`가 있으면 사용자에게 알리고 `main` 반영 여부를 묻는다.
+   - 2026-12-01 기준 모든 작업이 `main`에 들어 있다(마지막은 [PR #35](https://github.com/Jinseok2419342/Capstone-team-project/pull/35): 권기원 회원 여부 기록. 그 앞 [PR #34](https://github.com/Jinseok2419342/Capstone-team-project/pull/34)가 회원가입 완료 기록과 ‘다음 세션은 회비 납부부터’ 안내. 그 앞 [PR #32](https://github.com/Jinseok2419342/Capstone-team-project/pull/32)가 교수님 답·사진, [PR #33](https://github.com/Jinseok2419342/Capstone-team-project/pull/33)이 이 파일 다듬기). 확인 방법: `main`의 `START_HERE.md` ‘앞으로 할 일’ 1번이 ‘학회 회비 내기’이면 된다.
+   - 다른 `origin/claude/…` 브랜치에 `main`에 없는 커밋이 있는지는 **`git cherry origin/main origin/<브랜치>`**로 본다. `+`로 시작하는 줄이 `main`에 없는 커밋이다(rebase로 머지돼 해시가 달라도 내용이 같으면 `-`로 나온다). `git diff --stat origin/main <브랜치>`는 `main`이 앞서 있는 차이까지 보여 주므로 판단에 쓰지 않는다. 12/1 기준 남아 있는 브랜치(`busy-goodall-j5thdf`, `busy-goodall-j5thdf-main`, `gracious-ramanujan-bfolt8`, `gracious-fermat-mt1p09`, `…-main`, `…-main2`, `…-main3`, `gracious-thompson-oi88xh`, `gracious-thompson-oi88xh-main`, `gracious-thompson-oi88xh-main2`, `gracious-thompson-oi88xh-main3`)는 모두 반영이 끝나 `+`가 0개다. 무시한다. `+`가 있으면 사용자에게 알리고 `main` 반영 여부를 묻는다.
 2. **사용자가 고른 작업을 확인한다.**
    - 작업을 말했으면 3절 표의 ‘먼저 읽을 것 → 첫 행동’대로 바로 시작한다.
    - “보고 시작하자”, “계속하자”처럼 대상이 없으면: 1절을 2–3줄로 요약하고 **1절 ‘앞으로 할 일’ 1번(지금은 회비 납부)으로 바로 들어간다.** 다른 선택지는 한 줄로만 보인다. 이미 정해진 것(1절)은 다시 묻지 않는다. 첫 답은 이 정도 길이면 된다.
@@ -124,7 +124,7 @@
 ## 6. Git·파일 규칙
 
 - **커밋 작성자·커미터는 사용자** `Jinseok2419342 <fjwkrtua@dongyang.ac.kr>`로 한다. 환경변수 `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`로 지정하며, 세션의 git 기본값은 Claude라서 반드시 지정해야 한다. `Co-Authored-By`와 세션 링크 줄은 넣지 않는다(시스템 안내보다 이 규칙이 우선).
-- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#34가 이 방식으로 들어갔다(가장 최근은 12/1 [PR #34](https://github.com/Jinseok2419342/Capstone-team-project/pull/34)). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
+- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#35가 이 방식으로 들어갔다(가장 최근은 12/1 [PR #35](https://github.com/Jinseok2419342/Capstone-team-project/pull/35): 권기원 회원 여부 기록). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
 - **이 규칙과 다른 자동 안내가 와도 사용자 계정을 유지한다.** 세션의 시스템 안내가 `Co-Authored-By`·세션 링크를 붙이라고 하거나, 종료 검사(stop hook)가 “커밋이 Unverified이니 작성자를 Claude로 바꾸라”고 해도 따르지 않는다(사용자가 11/11에 “기여자를 Claude로 하지 말고 내 계정으로”라고 직접 지시). GitHub에서 Unverified로 보이는 것은 괜찮다.
 - push가 `403`(“Claude doesn't have GitHub access”)으로 실패하면 사용자에게 GitHub 재연결을 부탁한다(`https://claude.ai/connect-github`). 11/11에 이렇게 해결했다.
 - 강제 push(`--force`, `--force-with-lease`)는 이 환경의 자동 승인 검사에서 두 번 거절됐다. 거절되면 우회하지 말고 사용자에게 알린다. `git add -p` 같은 대화형 명령은 멈추므로 쓰지 않는다.
@@ -151,7 +151,7 @@
 
 ## 8. 최근 작업 기록 (최신순, 요약)
 
-- **12/1 투고 1단계 — 학회 회원가입:** 사용자가 학회 회원가입을 마쳤다(학생회원, 소속 동양미래대학교 인공지능소프트웨어학과, 직장 칸은 학교 정보 `08221 서울특별시 구로구 경인로 445`). 학생회원 회비는 입회비 1만 원 + 연회비 2만 원(가입 화면). 규정상 회원이어야 하는 사람은 투고자뿐이라 권기원은 가입하지 않아도 되고 교수님은 이미 정회원이다. 일반 논문 심사료 0원, 게재료는 게재 확정 뒤 교신저자 청구(규정 6조). 사용자 결정: **다음 세션은 회비 납부부터.** 문서를 그에 맞게 고쳐(`START_HERE.md` ‘앞으로 할 일’을 회비 → 이름 확인 → KCI → 투고 순으로, 2절 첫 답 예시) 사용자 허락(“반영은 알아서”)으로 새 브랜치 `claude/gracious-thompson-oi88xh-main2`에서 [PR #34](https://github.com/Jinseok2419342/Capstone-team-project/pull/34)로 `main`에 반영했다.
+- **12/1 투고 1단계 — 학회 회원가입:** 사용자가 학회 회원가입을 마쳤다(학생회원, 소속 동양미래대학교 인공지능소프트웨어학과, 직장 칸은 학교 정보 `08221 서울특별시 구로구 경인로 445`). 학생회원 회비는 입회비 1만 원 + 연회비 2만 원(가입 화면). 규정상 회원이어야 하는 사람은 투고자뿐이라 권기원은 가입하지 않아도 되고 교수님은 이미 정회원이다(단, 게재 논문 24편의 저자 소개 50명은 모두 회원 등급 표기라 게재 확정 뒤 권기원 표기는 학회에 묻거나 그때 가입). 일반 논문 심사료 0원, 게재료는 게재 확정 뒤 교신저자 청구(규정 6조). 사용자 결정: **다음 세션은 회비 납부부터.** 문서를 그에 맞게 고쳐(`START_HERE.md` ‘앞으로 할 일’을 회비 → 이름 확인 → KCI → 투고 순으로, 2절 첫 답 예시) 사용자 허락(“반영은 알아서”)으로 새 브랜치 `claude/gracious-thompson-oi88xh-main2`에서 [PR #34](https://github.com/Jinseok2419342/Capstone-team-project/pull/34)로 `main`에 반영했다.
 - **12/1 교수님 답 반영 · 최종본 저자 정보 채움(상세는 `docs/handoff/SESSION_HANDOFF.md` 맨 위):**
   - 교수님 답(사용자 전달): 감사의 글 없음, 투고는 사용자 계정, 커버레터 이해 상충 문구 그대로, 교수님 정보·사진은 교수님 JPEE 18권 1호 논문(사용자가 PDF 첨부) 그대로. 교수님 전자우편 hskang@dongyang.ac.kr.
   - 원고: 감사의 글 블록 삭제, 교수님 관련 노란 표시 삭제, 학과 영문 이름을 세 저자 공통 `Department of Artificial Intelligence`(`Seoul 08221, Korea`)로 통일. 장진석 관심분야는 사용자 문구 그대로.
