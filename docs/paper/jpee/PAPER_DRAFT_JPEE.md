@@ -18,7 +18,7 @@ Jinseok Jang<sup>1</sup>, ==Giwon Kwon==<sup>1</sup>, Hwan Soo Kang<sup>2*</sup>
 
 <sup>2</sup>Professor, Department of Artificial Intelligence, Dongyang Mirae University, Seoul 08221, Korea
 
-<sup>*</sup>Corresponding Author, E-mail: ==교수님 전자우편==
+<sup>*</sup>Corresponding Author, E-mail: hskang@dongyang.ac.kr
 
 ## 요 약
 
@@ -349,6 +349,7 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 
 # 저 자 소 개
 
+![사진](photos/author-1-jang.jpg)
 **장 진 석 (Jinseok Jang)_==학생회원==**  
 2024년 3월 ~ 현재：동양미래대학교 인공지능소프트웨어학과 재학 중  
 <관심분야> ==컴퓨터 비전, 엣지 컴퓨팅, 시각언어모델 응용==
