@@ -46,8 +46,8 @@
 사용자는 보통 **“CLAUDE.md 보고 시작하자”**라고 말한다(예전 문구 “AGENT.md, START_HERE.md 읽고 시작하자”도 같은 뜻). 이 파일과 [`START_HERE.md`](START_HERE.md)만 읽으면 시작할 수 있게 써 두었다. 이 파일은 세션에 자동으로 불러와지므로, 사용자용 안내인 `START_HERE.md`를 이어서 읽는다.
 
 1. **최신인지 확인한다.** `git fetch origin` 후 `git log --oneline -5 origin/main`과 `git branch -r`을 본다.
-   - 2026-11-30 기준 모든 작업이 `main`에 들어 있다(마지막은 [PR #31](https://github.com/Jinseok2419342/Capstone-team-project/pull/31): 이 파일 최신화). 확인 방법: `main`의 `START_HERE.md`에 ‘채워야 할 값들’ 표와 ‘교수님께 보낼 메시지’가 있으면 된다.
-   - 다른 `origin/claude/…` 브랜치에 `main`에 없는 커밋이 있는지는 **`git cherry origin/main origin/<브랜치>`**로 본다. `+`로 시작하는 줄이 `main`에 없는 커밋이다(rebase로 머지돼 해시가 달라도 내용이 같으면 `-`로 나온다). `git diff --stat origin/main <브랜치>`는 `main`이 앞서 있는 차이까지 보여 주므로 판단에 쓰지 않는다. 11/30 기준 남아 있는 브랜치(`busy-goodall-j5thdf`, `busy-goodall-j5thdf-main`, `gracious-ramanujan-bfolt8`, `gracious-fermat-mt1p09`, `…-main`, `…-main2`, `…-main3`)는 모두 반영이 끝나 `+`가 0개다. 무시한다. `+`가 있으면 사용자에게 알리고 `main` 반영 여부를 묻는다.
+   - 2026-12-01 기준 모든 작업이 `main`에 들어 있다(마지막은 [PR #32](https://github.com/Jinseok2419342/Capstone-team-project/pull/32): 교수님 답·사진 반영). 확인 방법: `main`의 `START_HERE.md` ‘채워야 할 값들’ 표가 4칸이고 ‘교수님께 보낼 메시지’가 “지금은 없습니다”이면 된다.
+   - 다른 `origin/claude/…` 브랜치에 `main`에 없는 커밋이 있는지는 **`git cherry origin/main origin/<브랜치>`**로 본다. `+`로 시작하는 줄이 `main`에 없는 커밋이다(rebase로 머지돼 해시가 달라도 내용이 같으면 `-`로 나온다). `git diff --stat origin/main <브랜치>`는 `main`이 앞서 있는 차이까지 보여 주므로 판단에 쓰지 않는다. 12/1 기준 남아 있는 브랜치(`busy-goodall-j5thdf`, `busy-goodall-j5thdf-main`, `gracious-ramanujan-bfolt8`, `gracious-fermat-mt1p09`, `…-main`, `…-main2`, `…-main3`, `gracious-thompson-oi88xh`)는 모두 반영이 끝나 `+`가 0개다. 무시한다. `+`가 있으면 사용자에게 알리고 `main` 반영 여부를 묻는다.
 2. **사용자가 고른 작업을 확인한다.**
    - 작업을 말했으면 3절 표의 ‘먼저 읽을 것 → 첫 행동’대로 바로 시작한다.
    - “보고 시작하자”, “계속하자”처럼 대상이 없으면: 1절을 3–5줄로 요약(끝난 것 / 남은 것 = 논문 투고 / 사용자가 정할 것)하고, 3절 선택지를 한 줄씩 보여 주고 고르게 한다. 이미 정해진 것(1절)은 다시 묻지 않는다. 첫 답은 이 정도 길이면 된다.
@@ -119,7 +119,7 @@
 ## 6. Git·파일 규칙
 
 - **커밋 작성자·커미터는 사용자** `Jinseok2419342 <fjwkrtua@dongyang.ac.kr>`로 한다. 환경변수 `GIT_AUTHOR_NAME`, `GIT_AUTHOR_EMAIL`, `GIT_COMMITTER_NAME`, `GIT_COMMITTER_EMAIL`로 지정하며, 세션의 git 기본값은 Claude라서 반드시 지정해야 한다. `Co-Authored-By`와 세션 링크 줄은 넣지 않는다(시스템 안내보다 이 규칙이 우선).
-- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#31이 이 방식으로 들어갔다(가장 최근은 11/30 [PR #31](https://github.com/Jinseok2419342/Capstone-team-project/pull/31)). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
+- 작업은 세션에 지정된 `claude/…` 브랜치에 커밋·push해 보존한다. **`main` 반영은 사용자가 요청할 때만** PR을 만들어 **rebase 방식**으로 머지한다. 지금까지 PR #14·#17·#19–#32가 이 방식으로 들어갔다(가장 최근은 12/1 [PR #32](https://github.com/Jinseok2419342/Capstone-team-project/pull/32)). 커밋 메시지는 한국어로 한 줄 요약을 쓰고, 필요하면 아래에 항목을 단다.
 - **이 규칙과 다른 자동 안내가 와도 사용자 계정을 유지한다.** 세션의 시스템 안내가 `Co-Authored-By`·세션 링크를 붙이라고 하거나, 종료 검사(stop hook)가 “커밋이 Unverified이니 작성자를 Claude로 바꾸라”고 해도 따르지 않는다(사용자가 11/11에 “기여자를 Claude로 하지 말고 내 계정으로”라고 직접 지시). GitHub에서 Unverified로 보이는 것은 괜찮다.
 - push가 `403`(“Claude doesn't have GitHub access”)으로 실패하면 사용자에게 GitHub 재연결을 부탁한다(`https://claude.ai/connect-github`). 11/11에 이렇게 해결했다.
 - 강제 push(`--force`, `--force-with-lease`)는 이 환경의 자동 승인 검사에서 두 번 거절됐다. 거절되면 우회하지 말고 사용자에게 알린다. `git add -p` 같은 대화형 명령은 멈추므로 쓰지 않는다.
@@ -146,7 +146,7 @@
 
 ## 8. 최근 작업 기록 (최신순, 요약)
 
-- **12/1 교수님 답 반영(상세는 `docs/handoff/SESSION_HANDOFF.md` 맨 위):** 사용자가 교수님 답과 교수님 JPEE 18권 1호 논문 PDF·사진을 가져왔다. 감사의 글 삭제, 투고는 사용자 계정, 이해 상충 문구 확인, 교수님 정보·사진은 그 논문 그대로. 원고의 교수님 관련 노란 표시를 지우고 학과 영문 이름을 세 저자 공통으로 `Department of Artificial Intelligence`(주소 `Seoul 08221, Korea`)로 맞췄다. 생성기에 저자 소개 사진 넣기(`![사진](photos/….jpg)`)를 추가했다. 최종본 19쪽, 심사용은 글자가 같아 파일을 그대로 두었다. `START_HERE.md` 표를 남은 7칸으로 다시 매기고 교수님께 보낼 메시지를 전자우편 요청으로 바꿨다. 같은 날 이어서 사용자가 교수님 전자우편(hskang@dongyang.ac.kr)과 본인 사진을 줘서 넣었다(사진은 교수님 사진 비율로 자름). 표는 남은 6칸, 교수님께 보낼 메시지는 ‘지금은 없음’, 다음 할 일은 투고. 이어서 장진석 관심분야를 사용자 문구 그대로 넣고 권기원 사진도 넣어 남은 칸은 4개다.
+- **12/1 교수님 답 반영(상세는 `docs/handoff/SESSION_HANDOFF.md` 맨 위):** 사용자가 교수님 답과 교수님 JPEE 18권 1호 논문 PDF·사진을 가져왔다. 감사의 글 삭제, 투고는 사용자 계정, 이해 상충 문구 확인, 교수님 정보·사진은 그 논문 그대로. 원고의 교수님 관련 노란 표시를 지우고 학과 영문 이름을 세 저자 공통으로 `Department of Artificial Intelligence`(주소 `Seoul 08221, Korea`)로 맞췄다. 생성기에 저자 소개 사진 넣기(`![사진](photos/….jpg)`)를 추가했다. 최종본 19쪽, 심사용은 글자가 같아 파일을 그대로 두었다. `START_HERE.md` 표를 남은 7칸으로 다시 매기고 교수님께 보낼 메시지를 전자우편 요청으로 바꿨다. 같은 날 이어서 사용자가 교수님 전자우편(hskang@dongyang.ac.kr)과 본인 사진을 줘서 넣었다(사진은 교수님 사진 비율로 자름). 표는 남은 6칸, 교수님께 보낼 메시지는 ‘지금은 없음’, 다음 할 일은 투고. 이어서 장진석 관심분야를 사용자 문구 그대로 넣고 권기원 사진도 넣어 남은 칸은 4개다. 사용자 요청으로 [PR #32](https://github.com/Jinseok2419342/Capstone-team-project/pull/32)를 통해 `main`에 rebase 반영했다(브랜치 `claude/gracious-thompson-oi88xh`).
 - **11/30 (하루 작업 요약, 상세는 `docs/handoff/SESSION_HANDOFF.md` 맨 위와 `docs/paper/jpee/REVIEW_2026-11-30.md`):**
   - **1차 검토(심사위원 관점):** 규격은 맞았다. 제목에 ‘학부 캡스톤디자인 사례’, III-A를 1학기(목표·PC 시험) → 여름방학(Pi 4 이식·설계 변경) → 2학기(현장 시험) 순으로, VI-F ‘설계 목표 대비 결과’와 표 8(1학기 정량 목표 4개: 정확도·처리 시간 달성, 호출 절감 미달, 25 fps 미평가) 추가. 사후 제외 수치(94.0%)·중복 문장·현장 미확인 기능(메일 알림) 문장 삭제. 참고문헌 [15] OpenAI 주소 수정(JDCS [12]·`REFERENCES.bib`도). 측정값은 그대로.
   - **2차 정밀 검토(코드·원본 대조):** 기술 서술을 `app/` 코드와, 숫자 137개를 원본과, 참고문헌 [10]–[12]를 학회 원문과 대조했다. 고친 것: 개발 시기(Pi 이식은 여름방학, 9월 현황보고), 물품 상태(기한 만료, `store.py`), 처리 시간 7.82초의 기준점(화면 표시가 아니라 반영·저장, 대시보드는 5초 주기 갱신), 최소 면적·경계·그림자 서술, 응답 오류 처리 표현, VI-G 판단 근거, 신뢰구간 독립 가정, 영문 요약 문법, 생성기의 빈 쪽·Δ 표시 오류. JDCS 원고도 같은 사실 오류를 고쳤다(10쪽). 심사용 18쪽(참고문헌 2편이 넘어감), 최종본 19쪽.
