@@ -13,7 +13,9 @@ Two files are written from the same source:
     the acknowledgment and the author biographies, as the template requires
     for blind review;
   * the final version (REFOUND_JPEE_MANUSCRIPT_FINAL.docx), submitted after
-    acceptance, with all of them.  Text written as ==...== in the source is a
+    acceptance, with all of them (the acknowledgment only when the source has
+    one; it was dropped on 2026-12-01).  A biography may start with a line
+    ``![사진](photos/....jpg)`` to fill its photo box.  Text written as ==...== in the source is a
     value that has not been confirmed yet and is highlighted in yellow.
 """
 from pathlib import Path
@@ -199,8 +201,14 @@ class Builder:
         self.blank()
 
     def biography(self, block):
-        """One author: photo box on the left, name line and career lines on the right (template layout)."""
+        """One author: photo box on the left, name line and career lines on the right (template layout).
+
+        A first line ``![사진](path)`` puts that photo in the box; without it the empty box of the template is kept.
+        """
         lines = [line.rstrip() for line in block.splitlines() if line.strip()]
+        photo_file = None
+        if lines and lines[0].startswith('!['):
+            photo_file = HERE / re.search(r'\((.*?)\)', lines.pop(0))[1]
         gap = Mm(5)
         widths = [PHOTO_W, gap, self.text_width - PHOTO_W - gap]
         table = self.doc.add_table(rows=1, cols=3)
@@ -213,16 +221,28 @@ class Builder:
         photo, _, text = row.cells
         for cell, width in zip(row.cells, widths):
             cell.width = width
-        photo._tc.get_or_add_tcPr().append(parse_xml(
-            '<w:tcBorders xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-            + ''.join(f'<w:{side} w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
-                      for side in ('top', 'left', 'bottom', 'right'))
-            + '</w:tcBorders>'))
-        photo._tc.get_or_add_tcPr().append(parse_xml(
-            '<w:vAlign xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:val="center"/>'))
+        if photo_file is None:  # empty photo box with a frame, as in the template
+            photo._tc.get_or_add_tcPr().append(parse_xml(
+                '<w:tcBorders xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                + ''.join(f'<w:{side} w:val="single" w:sz="6" w:space="0" w:color="000000"/>'
+                          for side in ('top', 'left', 'bottom', 'right'))
+                + '</w:tcBorders>'))
+        else:                   # the photo fills the box height without margins, as in published papers
+            photo._tc.get_or_add_tcPr().append(parse_xml(
+                '<w:tcMar xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
+                + ''.join(f'<w:{side} w:w="0" w:type="dxa"/>' for side in ('top', 'left', 'bottom', 'right'))
+                + '</w:tcMar>'))
+        photo._tc.get_or_add_tcPr().append(parse_xml(   # a photo lines up with the name line, as in published papers
+            '<w:vAlign xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" w:val="%s"/>'
+            % ('center' if photo_file is None else 'top')))
         bp = photo.paragraphs[0]
         bp.alignment = WD_ALIGN_PARAGRAPH.CENTER
-        set_fonts(bp.add_run('사 진'), 9)
+        if photo_file is None:
+            set_fonts(bp.add_run('사 진'), 9)
+        else:
+            bp.paragraph_format.space_before = bp.paragraph_format.space_after = Pt(0)
+            bp.paragraph_format.line_spacing = 1.0
+            bp.add_run().add_picture(str(photo_file), height=PHOTO_H)
         for k, line in enumerate(lines):
             p = text.paragraphs[0] if k == 0 else text.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.LEFT
@@ -385,7 +405,7 @@ def build(final):
     body = '\n'.join(p.text for p in Document(str(out)).paragraphs)
     body += '\n'.join(c.text for t in Document(str(out)).tables for r in t.rows for c in r.cells)
     if final:
-        assert info['biographies'] >= 1 and '감사의 글' in body
+        assert info['biographies'] >= 1
     else:  # nothing that identifies the authors may remain in the blind version
         found = [w for w in IDENTIFYING if w in body]
         assert not found and '==' not in body and '감사의 글' not in body, f'review version identifies authors: {found}'
