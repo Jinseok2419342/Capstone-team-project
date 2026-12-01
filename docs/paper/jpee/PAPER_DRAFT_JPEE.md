@@ -1,8 +1,8 @@
 # 저사양 엣지 장치와 시각언어모델을 이용한 사건 기반 분실물 관리 시스템의 설계와 구현: 학부 캡스톤디자인 사례
 
-> 2026-11-11 실천공학교육논문지(JPEE) 투고용 원고, 11/29 투고처를 JPEE로 확정하고 최종본용 저자 정보·감사의 글·저자 소개를 추가했다. 11/30 심사위원 관점 검토([검토 보고서](REVIEW_2026-11-30.md))를 반영해 제목에 캡스톤디자인 사례임을 밝히고, 1학기 정량 목표와 결과의 비교(VI-F, 표 8)를 넣고, 중복·사후 수치를 정리했다. 학회의 투고 규정(2025-03-01)과 국문 워드 양식에 맞췄다: 1단, 장 번호 I.·A.·1), 국문 요약 500자 이내, 영문 요약 200단어 이내, Key Words 5개, 표와 참고문헌은 영문, 그림과 표는 참고문헌 뒤, 저자 소개는 맨 끝. 측정값은 JDCS 원고와 같고 원본은 [10/25 실험 결과](../RESULTS_2026-10-25.md)다. 1학기 목표 값은 1학기 팀 프로젝트 보고서(`docs/project-history/reports/`)에서 왔다.
+> 2026-11-11 실천공학교육논문지(JPEE) 투고용 원고, 11/29 투고처를 JPEE로 확정하고 최종본용 저자 정보·감사의 글·저자 소개를 추가했다(감사의 글은 12/1 교수님 답에 따라 뺐다). 11/30 심사위원 관점 검토([검토 보고서](REVIEW_2026-11-30.md))를 반영해 제목에 캡스톤디자인 사례임을 밝히고, 1학기 정량 목표와 결과의 비교(VI-F, 표 8)를 넣고, 중복·사후 수치를 정리했다. 학회의 투고 규정(2025-03-01)과 국문 워드 양식에 맞췄다: 1단, 장 번호 I.·A.·1), 국문 요약 500자 이내, 영문 요약 200단어 이내, Key Words 5개, 표와 참고문헌은 영문, 그림과 표는 참고문헌 뒤, 저자 소개는 맨 끝. 측정값은 JDCS 원고와 같고 원본은 [10/25 실험 결과](../RESULTS_2026-10-25.md)다. 1학기 목표 값은 1학기 팀 프로젝트 보고서(`docs/project-history/reports/`)에서 왔다.
 
-> 이 원고 하나로 워드 파일 두 개를 만든다. **[심사용](../REFOUND_JPEE_MANUSCRIPT.docx)**(지금 투고할 파일)은 ‘저자 정보’, ‘감사의 글’, ‘저 자 소 개’를 빼고 만들고(양식: “심사논문 제출 시 저자 이름 및 저자 소개는 생략”), **[최종본](../REFOUND_JPEE_MANUSCRIPT_FINAL.docx)**(게재 확정 뒤 낼 파일)은 모두 넣어 만든다. `==…==`로 감싼 곳은 아직 확인하지 않은 값이며 최종본 워드에 노란색으로 표시된다. 저자 표기는 JPEE 18권 3·5호 게재 논문의 형식(소속 번호는 위첨자 숫자, 교신저자는 `*`)을 따랐다.
+> 이 원고 하나로 워드 파일 두 개를 만든다. **[심사용](../REFOUND_JPEE_MANUSCRIPT.docx)**(지금 투고할 파일)은 ‘저자 정보’와 ‘저 자 소 개’를 빼고 만들고(양식: “심사논문 제출 시 저자 이름 및 저자 소개는 생략”), **[최종본](../REFOUND_JPEE_MANUSCRIPT_FINAL.docx)**(게재 확정 뒤 낼 파일)은 모두 넣어 만든다. `==…==`로 감싼 곳은 아직 확인하지 않은 값이며 최종본 워드에 노란색으로 표시된다. 저자 표기는 JPEE 18권 3·5호 게재 논문의 형식(소속 번호는 위첨자 숫자, 교신저자는 `*`)을 따랐다. 교수님의 영문 이름·영문 소속·저자 소개·회원 등급·사진은 교수님 지시(12/1)에 따라 JPEE 18권 1호 77–86쪽 논문의 것을 그대로 썼다(본문 저자 줄 `Hwan Soo Kang`, 저자 소개 `Hwan-Soo Kang`). 저자 소개의 `![사진](…)` 줄은 사진 칸에 들어갈 파일이다.
 
 Design and Implementation of an Event-Based Lost-Item Management System Using a Low-Cost Edge Device and a Vision-Language Model: An Undergraduate Capstone Design Case
 
@@ -12,11 +12,11 @@ Design and Implementation of an Event-Based Lost-Item Management System Using a 
 
 <sup>1</sup>동양미래대학교 인공지능소프트웨어학과, 학부생, <sup>2</sup>동양미래대학교 인공지능소프트웨어학과, 교수
 
-Jinseok Jang<sup>1</sup>, ==Giwon Kwon==<sup>1</sup>, ==Hwansoo Kang==<sup>2*</sup>
+Jinseok Jang<sup>1</sup>, ==Giwon Kwon==<sup>1</sup>, Hwan Soo Kang<sup>2*</sup>
 
-<sup>1</sup>Undergraduate Student, ==Department of Artificial Intelligence Software==, Dongyang Mirae University, Seoul, Korea
+<sup>1</sup>Undergraduate Student, Department of Artificial Intelligence, Dongyang Mirae University, Seoul 08221, Korea
 
-<sup>2</sup>Professor, ==Department of Artificial Intelligence Software==, Dongyang Mirae University, Seoul, Korea
+<sup>2</sup>Professor, Department of Artificial Intelligence, Dongyang Mirae University, Seoul 08221, Korea
 
 <sup>*</sup>Corresponding Author, E-mail: ==교수님 전자우편==
 
@@ -176,10 +176,6 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 실제 보관대에서 물품 10종으로 등록·이동·제거를 각 10회 반복한 결과, 얇은 줄이어폰을 제외한 9종의 270회 중 90.4%가 올바르게 기록되었다. 1학기에 정한 목표 중 분류 정확도(이름·분류 95.2%)와 처리 시간(중앙값 7.8초)은 달성하였으나 외부 모델 호출 절감(25.9%)은 미달하였다. 손·조명·그림자 변화와 1시간 무인 감시에서는 잘못된 기록이 관찰되지 않았으며, 굴러서 외형이 바뀌는 물품의 이동, 바닥과 대비가 작은 얇은 물품, 화각 가장자리에서는 실패가 집중되었다.
 
 향후에는 제거와 등록이 함께 생긴 경우 두 영역을 외부 모델로 비교해 같은 물품의 이동을 복원하고, 로컬 제거 판정의 근거를 보강해 호출을 줄이며, 얇은 물품을 위해 대비가 높은 바닥판과 적응적 최소 면적을 검토한다. 또한 여러 장소와 평가자로 실험을 확장하여 무변화 조건의 반복 횟수와 장치 온도를 함께 기록하고, 배경 차감 방법과의 비교를 수행할 계획이다.
-
-# 감사의 글
-
-본 연구는 ==2026학년도== 동양미래대학교 ==교내연구지원사업(학술연구)==의 지원을 받아 수행된 연구과제입니다.
 
 # 참 고 문 헌
 
@@ -361,11 +357,12 @@ D(x)=\max\left(\min\left(|s(x)-m-\ell(x)|,\,|s(x)-m|\right),\,|\Delta a(x)|,\,|\
 2024년 3월 ~ 현재：동양미래대학교 인공지능소프트웨어학과 재학 중  
 <관심분야> ==관심분야==
 
-**강 환 수 (==Hwansoo Kang==)_==정회원==**  
+![사진](photos/author-3-kang.jpg)
+**강 환 수 (Hwan-Soo Kang)_정회원**  
 1992년 ~ 1998년：삼성에스디에스  
 1988년：서울대학교 계산통계학과(학사)  
 1991년：서울대학교 계산통계학과(이학석사)  
 2002년：서울대학교 전기컴퓨터공학부(공학박사수료)  
 2009년 ~ 2010년：Indiana University - Purdue University Indianapolis(IUPUI) 초빙연구원  
 1998년 ~ 현재：동양미래대학교 인공지능소프트웨어학과 교수  
-<관심분야> ==컴퓨터교육, 인공지능교육, 객체지향, 프로그래밍언어==
+<관심분야> 컴퓨터교육, 인공지능교육, 객체지향, 프로그래밍언어
