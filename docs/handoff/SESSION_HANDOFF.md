@@ -9,7 +9,9 @@
 - **KCI 결과(같은 날 17:32 발급):** 유사율 1%, 전체 165문장 중 동일 0·유사의심 1(“ORB (oriented FAST and rotated BRIEF)” 알고리즘 이름이 다른 KCI 논문들과 겹침, 고칠 필요 없음). 설정: 5어절 기준, 인용·출처표시 문장 포함, 목차/참고문헌 제외, 비교 범위 KCI 논문·학술대회 논문. 확인서에는 저자 이름이 없다. [`KCI_SIMILARITY_RESULT_2026-12-07.pdf`](../paper/jpee/KCI_SIMILARITY_RESULT_2026-12-07.pdf)로 저장했다.
 - **온라인 투고 완료(같은 날):** 논문 번호 1988(상태: 투고 완료). 입력값은 [JPEE 안내](../paper/jpee/README.md) 4절 5번. ‘추가 파일’의 저자 정보 포함 원본이 필수라 최종본에서 노란 칸(권기원 회원 등급·관심분야)만 정리한 [`submitted/REFOUND_JPEE_ORIGINAL_WITH_AUTHORS_2026-12-07.docx`](../paper/jpee/submitted/REFOUND_JPEE_ORIGINAL_WITH_AUTHORS_2026-12-07.docx)를 만들어 올렸다(원고 원본은 그대로). 권기원은 비회원으로 새 계정이 만들어졌다. 저작권 이양 동의 이름 칸에 교신저자 이름이 들어가 있어 투고자 본인 이름으로 고치도록 안내했다.
 - **Git:** 브랜치 `claude/sweet-turing-tblxbb`, 사용자 요청으로 [PR #36](https://github.com/Jinseok2419342/Capstone-team-project/pull/36)을 통해 `main`에 rebase 반영했다. 다음 작업은 최신 `main`에서 새 브랜치로 시작한다.
-- **다음:** 교수님께 투고 완료 알림(`START_HERE.md` 메시지) → 심사 결과 대기(21일 이내). `START_HERE.md`, `CLAUDE.md` 1·2·8절, [JPEE 안내](../paper/jpee/README.md) 4·6절을 고쳤다. 브랜치 `claude/sweet-turing-tblxbb`.
+- **교수님 알림(같은 날):** 사용자가 투고 완료 메시지를 보냈다.
+- **심사 일정(심사 규정 6조):** 1차 심사 21일 + 심사 총평 7일 + 결과 통보 7일(주말·공휴일 제외) → 늦으면 1월 중순~말. 판정은 게재가·수정후게재가·수정후재심사·게재불가, 수정 기한 2개월.
+- **다음:** 심사 결과 대응. `START_HERE.md`, `CLAUDE.md` 1·2·8절, [JPEE 안내](../paper/jpee/README.md) 4·6절을 고쳤다. 브랜치 `claude/sweet-turing-tblxbb`.
 
 ## 2026-12-01 교수님 답 반영(최종본)
 
