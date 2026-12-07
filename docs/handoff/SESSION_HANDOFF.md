@@ -1,6 +1,6 @@
 # 다음 세션 인계 — 논문 투고(실천공학교육논문지)
 
-## 2026-12-07 회비 납부 · 권기원 영문 이름 확정
+## 2026-12-07 투고 완료(회비 · 영문 이름 · KCI 유사도 검사 · 온라인 투고)
 
 - **사용자 전달:** 학회 회비(3만 원)를 냈다. 권기원 영문 이름은 본인 확인으로 `Kiwon`이다(성은 기존대로 `Kwon`).
 - **원고:** [원고](../paper/jpee/PAPER_DRAFT_JPEE.md)의 `==Giwon Kwon==` 두 곳(첫 쪽 저자 줄, 저자 소개)을 `Kiwon Kwon`으로, 장진석 저자 소개의 `==학생회원==`을 확정값 `학생회원`으로 바꿨다. 최종본 워드 19쪽을 다시 만들고 첫 쪽·저자 소개 쪽을 렌더링으로 확인했다. 심사용 워드는 글자가 같아 원래 파일을 그대로 두었다.
@@ -11,7 +11,8 @@
 - **Git:** 브랜치 `claude/sweet-turing-tblxbb`, 사용자 요청으로 [PR #36](https://github.com/Jinseok2419342/Capstone-team-project/pull/36)을 통해 `main`에 rebase 반영했다. 다음 작업은 최신 `main`에서 새 브랜치로 시작한다.
 - **교수님 알림(같은 날):** 사용자가 투고 완료 메시지를 보냈다.
 - **심사 일정(심사 규정 6조):** 1차 심사 21일 + 심사 총평 7일 + 결과 통보 7일(주말·공휴일 제외) → 늦으면 1월 중순~말. 판정은 게재가·수정후게재가·수정후재심사·게재불가, 수정 기한 2개월.
-- **다음:** 심사 결과 대응. `START_HERE.md`, `CLAUDE.md` 1·2·8절, [JPEE 안내](../paper/jpee/README.md) 4·6절을 고쳤다. 브랜치 `claude/sweet-turing-tblxbb`.
+- **마무리(같은 날):** 사용자 요청으로 다음 세션이 “CLAUDE.md 보고 시작하자”로 심사 대응부터 이어 가도록 `CLAUDE.md` 1절(앞으로 할 일을 심사 대응·노란 칸·게재료·Pi 순으로, 끝난 투고 단계는 한 문단으로)과 `START_HERE.md`(할 일, 게재료 시점·청구 대상)를 정리하고, `docs/README.md`·`docs/paper/README.md`의 ‘지금 낼 파일’을 ‘12/7 투고’로 고쳤다. 새 브랜치 `claude/sweet-turing-tblxbb-main`에서 [PR #37](https://github.com/Jinseok2419342/Capstone-team-project/pull/37)로 `main`에 반영했다.
+- **다음:** 심사 결과 대응(`CLAUDE.md` 1절 1번). `START_HERE.md`, `CLAUDE.md` 1·2·8절, [JPEE 안내](../paper/jpee/README.md) 4·6절을 고쳤다. 브랜치 `claude/sweet-turing-tblxbb`.
 
 ## 2026-12-01 교수님 답 반영(최종본)
 
