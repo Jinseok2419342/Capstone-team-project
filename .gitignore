@@ -35,3 +35,9 @@ docs/records/**/test-runtime/
 docs/records/**/runtime/
 docs/records/**/isolated-data/
 docs/records/**/package-check.tar.gz*
+
+# Peer-review material: this repository is public, so the owner keeps these files.
+docs/paper/REFOUND_JPEE_REPLY_LETTER.docx
+docs/paper/jpee/revision/REPLY_LETTER.md
+docs/paper/jpee/revision/REVIEW_RESULT_*.md
+jpee-review-private*.zip

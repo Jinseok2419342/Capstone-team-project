@@ -45,7 +45,7 @@
 | 전체 문서 지도 | [docs/README.md](docs/README.md) |
 | Raspberry Pi 설치 | [처음부터 설치하는 순서](docs/guides/FRESH_SD_START.md) · [상세 설치·운영 가이드](docs/guides/RASPBERRY_PI_GUIDE.md) |
 | 시연 실행·종료 | [Windows 핫스팟·SSH 터널](docs/guides/WINDOWS_HOTSPOT_GUIDE.md) |
-| 논문(실천공학교육논문지 투고 준비) | [심사용 워드](docs/paper/REFOUND_JPEE_MANUSCRIPT.docx) · [미리보기 PDF](docs/paper/jpee/REFOUND_JPEE_PREVIEW.pdf) · [투고 안내](docs/paper/jpee/README.md) · [원고 검토 보고서](docs/paper/jpee/REVIEW_2026-11-30.md) · [논문 작업공간](docs/paper/README.md) |
+| 논문(실천공학교육논문지, 1차 심사 수정 중) | [심사용 워드](docs/paper/REFOUND_JPEE_MANUSCRIPT.docx) · [미리보기 PDF](docs/paper/jpee/REFOUND_JPEE_PREVIEW.pdf) · [투고 안내](docs/paper/jpee/README.md) · [원고 검토 보고서](docs/paper/jpee/REVIEW_2026-11-30.md) · [논문 작업공간](docs/paper/README.md) |
 | 발표 | [최종보고 PDF(11월 3일)](docs/presentation/REFOUND_PROJECT_FINAL_2026-11-03.pdf) · [편집용 덱](https://claude.ai/artifact/DsBPmugyoDJ7YLKdYD5G9B) · [덱 원본·그림](docs/presentation/final/README.md) · [시연 준비](docs/presentation/FINAL_DEMO_GUIDE.md) · [중간보고 PDF(10월 13일)](docs/presentation/REFOUND_PROJECT_MIDTERM_2026-10-13_FINAL.pdf) · [Mermaid 도식](docs/presentation/diagrams/README.md) |
 | 실측 결과 | [2026-10-25 실험 결과](docs/paper/RESULTS_2026-10-25.md) |
 | 졸업작품집 브로셔 | [PDF](<docs/brochure/2026 졸업작품집_인공지능소프트웨어학과_A_상부상조.pdf>) · [HWP](<docs/brochure/2026 졸업작품집_인공지능소프트웨어학과_A_상부상조.hwp>) |
