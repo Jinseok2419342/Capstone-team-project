@@ -12,12 +12,12 @@ Raspberry Pi 4와 카메라로 분실물의 등록·이동·회수를 감지하�
 
 ## 지금 상태 (2026-12-22)
 
-실천공학교육논문지(JPEE) **수정 논문을 12월 22일에 제출했습니다(논문 번호 26M-12-117, 개정본 #1, 상태: 수정 논문 투고 완료).** 지금은 **재심사 결과를 기다리는 중**이고 할 일은 없습니다. 이 저장소는 공개라서 심사 의견과 응답서는 올리지 않습니다. 결과가 오면 심사 의견과 함께 **보관 중인 `jpee-review-private.zip`을 Claude에게 첨부**해 주세요.
+실천공학교육논문지(JPEE) **수정 논문을 12월 22일에 제출했습니다(논문 번호 26M-12-117, 개정본 #1, 상태: 수정 논문 투고 완료).** 지금은 **재심사 결과를 기다리는 중**이고 할 일은 없습니다. 이 저장소는 공개라서 심사 의견과 응답서는 올리지 않습니다. 결과가 오면 **결과 화면과 새 심사 의견을 Claude에게 보여 주세요.** 더 필요한 것이 있으면 Claude가 그때 요청합니다.
 
 | 파일 | 언제 | 상태 |
 |---|---|---|
 | [심사용 워드, 고친 곳 빨간색](docs/paper/jpee/submitted/REFOUND_JPEE_REVISION_REVIEW_RED.docx) ([미리보기 PDF](docs/paper/jpee/REFOUND_JPEE_PREVIEW.pdf)는 검은색) | 12/22 제출 | 수정본 21쪽 |
-| 응답서 워드(저장소에 없음. `jpee-review-private.zip` 안에 있음) | 12/22 제출 | 4쪽 |
+| 응답서 워드(저장소에 없음. 학회 사이트의 제출 파일에서 확인) | 12/22 제출 | 4쪽 |
 | [저자 정보 포함본 워드, 고친 곳 빨간색](docs/paper/jpee/submitted/REFOUND_JPEE_REVISION_WITH_AUTHORS_RED.docx) | 12/22 제출 | 22쪽 |
 | [KCI 유사도 검사 결과](docs/paper/jpee/KCI_SIMILARITY_RESULT_2026-12-22.pdf) | 12/22 제출 | 유사율 1% |
 | [최종본 워드](docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx) ([미리보기 PDF](docs/paper/jpee/REFOUND_JPEE_FINAL_PREVIEW.pdf)) | 게재가 확정된 뒤 | 저자 정보 포함. 아래 노란 칸 2개만 남음 |
