@@ -2,7 +2,7 @@
 
 [논문 작업공간](../README.md) · **[심사용 워드(1차 심사 수정본)](../REFOUND_JPEE_MANUSCRIPT.docx)** · [심사용 미리보기 PDF](REFOUND_JPEE_PREVIEW.pdf) · [최종본 워드(게재 확정 뒤)](../REFOUND_JPEE_MANUSCRIPT_FINAL.docx) · [최종본 미리보기 PDF](REFOUND_JPEE_FINAL_PREVIEW.pdf) · [원고](PAPER_DRAFT_JPEE.md) · [심사 관점 검토(11/30)](REVIEW_2026-11-30.md)
 
-**2026-12-22 1차 심사 결과에 따라 원고와 응답서를 완성했다. 교수님 확인 뒤 2027-01-21까지 낸다.** [Pi 상태 측정 결과](revision/PI_RESOURCE_RESULTS_2026-12-22.md). 심사 의견과 응답서는 공개 저장소에 두지 않는다(사용자 보관). 심사용 워드는 수정본(21쪽)으로 바뀌었고, 12/7에 낸 파일은 [`submitted/`](submitted/REFOUND_JPEE_REVIEW_VERSION_2026-12-07.docx)에 있다. 아래 2·3절의 쪽수·요약 글자 수·표 번호는 투고 당시 기준이다.
+**2026-12-22 1차 심사 결과에 따라 원고와 응답서를 완성했다. 2027-01-21까지 낸다.** [Pi 상태 측정 결과](revision/PI_RESOURCE_RESULTS_2026-12-22.md). 심사 의견과 응답서는 공개 저장소에 두지 않는다(사용자 보관). 심사용 워드는 수정본(21쪽)으로 바뀌었고, 12/7에 낸 파일은 [`submitted/`](submitted/REFOUND_JPEE_REVIEW_VERSION_2026-12-07.docx)에 있다. 아래 2·3절의 쪽수·요약 글자 수·표 번호는 투고 당시 기준이다.
 
 **2026-12-01 교수님 답을 반영했다.** 감사의 글은 넣지 않는다. 투고는 장진석이 자기 계정으로 한다. 커버레터의 이해 상충 문구는 그대로 써도 된다. 교수님의 영문 이름·영문 소속·저자 소개·회원 등급·사진은 교수님이 보내 주신 JPEE 18권 1호 논문(77–86쪽)의 것을 그대로 쓴다. 최종본 워드에서 이 값들의 노란 표시를 지우고 교수님 사진을 넣었다. 학과 영문 이름은 세 저자가 같은 학과라서 18권 1호 표기(`Department of Artificial Intelligence`, `Seoul 08221, Korea`)로 맞췄다. 심사용 워드는 바뀌지 않았다. 같은 날 교수님 전자우편(hskang@dongyang.ac.kr)과 장진석 사진도 넣었다. 남은 노란 칸(권기원 관련 등)은 [`START_HERE.md` 표](../../../START_HERE.md#채워야-할-값들-최종본-노란-칸)에 있다.
 
