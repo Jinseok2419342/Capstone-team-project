@@ -148,7 +148,7 @@ Are you sure you want to continue connecting (yes/no/[fingerprint])?
 
 ### `refound-pi.local`을 찾지 못할 때
 
-새 SD로 재설치한 뒤 `REMOTE HOST IDENTIFICATION HAS CHANGED`가 나온 경우에는 [새 SD 가이드의 SSH 키 확인](FRESH_SD_START.md#3-처음-켜고-접속하기)을 따릅니다. 기존 키 검사를 끄거나 모든 접속 기록을 지우지 않습니다.
+새 SD로 재설치한 뒤 `REMOTE HOST IDENTIFICATION HAS CHANGED`가 나온 경우에는 [새 SD 가이드의 SSH 키 확인](FRESH_SD_START.md#2-접속하기)을 따릅니다. 기존 키 검사를 끄거나 모든 접속 기록을 지우지 않습니다.
 
 다음 순서로 확인합니다.
 
@@ -348,7 +348,7 @@ sudo shutdown -h now
 
 이 방식이 학교 시연의 기본 접속 방법입니다.
 
-먼저 [SSH 터널로 로컬 앱을 확인](FRESH_SD_START.md#6-화면-열고-확인)하면 카메라·앱 문제와 원격 접속 문제를 구분하기 쉽습니다. 새 SD에서는 Tailscale을 새 장치로 다시 인증합니다. 이전 장치명과 중복되어 이름에 접미사가 붙을 수 있으므로 이전 카드의 북마크 대신 이번 `tailscale serve status`의 주소를 사용합니다.
+먼저 [SSH 터널로 로컬 앱을 확인](FRESH_SD_START.md#5-화면-열기)하면 카메라·앱 문제와 원격 접속 문제를 구분하기 쉽습니다. 새 SD에서는 Tailscale을 새 장치로 다시 인증합니다. 이전 장치명과 중복되어 이름에 접미사가 붙을 수 있으므로 이전 카드의 북마크 대신 이번 `tailscale serve status`의 주소를 사용합니다.
 
 ### 8-0. 학교에서 쓸 휴대전화 핫스팟을 먼저 저장
 
