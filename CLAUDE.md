@@ -10,7 +10,7 @@
 
 | 항목 | 상태 | 어디에 |
 |---|---|---|
-| 앱·Pi 설치 | 앱 완성(9/30 이후 앱 코드 변경 없음). 10/25 실험은 9/22 설치본. 12/22 사용자가 Pi를 처음부터 다시 설치하기로 함 | `README.md`, `docs/guides/` |
+| 앱·Pi 설치 | 앱 완성(9/30 이후 앱 코드 변경 없음). 10/25 실험은 9/22 설치본. 12/22 Pi를 처음부터 다시 설치하고 장치 상태를 측정함(끝) | `README.md`, `docs/guides/` |
 | 10/25 실험 | 끝. **논문 숫자의 유일한 원본** | `docs/paper/RESULTS_2026-10-25.md`, 숫자별 출처 `docs/paper/MANUSCRIPT_NUMBERS.md` |
 | 중간보고(10/13)·최종보고(11/03) | 끝(발표·영상 촬영 모두 완료) | `docs/presentation/` |
 | **논문 — 실천공학교육논문지(JPEE), 투고처** | 학회 규정·워드 양식에 맞춘 원고. **심사용 워드**(저자 정보 없음, 1차 심사 수정본. 12/7 투고본은 `docs/paper/jpee/submitted/`)와 **최종본 워드**(저자·소속·교신저자, 저자 소개·사진, 게재 확정 뒤 낼 파일)를 한 원고에서 함께 만든다. 최종본의 확인 안 된 값은 노란색(`==…==`) | 심사용 `docs/paper/REFOUND_JPEE_MANUSCRIPT.docx`(21쪽), 응답서(저장소에 없음, 학회 사이트에 제출본. 생성기만 `docs/paper/jpee/revision/`), 최종본 `docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx`(22쪽), 원고 `docs/paper/jpee/PAPER_DRAFT_JPEE.md`, 할 일·채워야 할 값들·교수님께 보낼 메시지 `START_HERE.md`, 투고 순서·입력표·커버레터 `docs/paper/jpee/README.md` 4·6절, 심사 관점 검토 `docs/paper/jpee/REVIEW_2026-11-30.md`, 양식 `docs/paper/jpee/template/` |
@@ -60,7 +60,7 @@
 사용자는 보통 **“CLAUDE.md 보고 시작하자”**라고 말한다(예전 문구 “AGENT.md, START_HERE.md 읽고 시작하자”도 같은 뜻). 이 파일과 [`START_HERE.md`](START_HERE.md)만 읽으면 시작할 수 있게 써 두었다. 이 파일은 세션에 자동으로 불러와지므로, 사용자용 안내인 `START_HERE.md`를 이어서 읽는다.
 
 1. **최신인지 확인한다.** `git fetch origin` 후 `git log --oneline -5 origin/main`과 `git branch -r`을 본다.
-   - 2026-12-07 기준 모든 작업이 `main`에 들어 있다(마지막은 [PR #37](https://github.com/Jinseok2419342/Capstone-team-project/pull/37): 심사 일정·게재료 안내와 이 파일 정리. 그 앞 [PR #36](https://github.com/Jinseok2419342/Capstone-team-project/pull/36): 회비 납부·KCI 유사도 검사·온라인 투고 완료. 그 앞 [PR #35](https://github.com/Jinseok2419342/Capstone-team-project/pull/35): 권기원 회원 여부 기록. 그 앞 [PR #34](https://github.com/Jinseok2419342/Capstone-team-project/pull/34)가 회원가입 완료 기록과 ‘다음 세션은 회비 납부부터’ 안내. 그 앞 [PR #32](https://github.com/Jinseok2419342/Capstone-team-project/pull/32)가 교수님 답·사진, [PR #33](https://github.com/Jinseok2419342/Capstone-team-project/pull/33)이 이 파일 다듬기). 12/22 원고 수정은 브랜치 `claude/sharp-brahmagupta-550x7z`에 있다(`main` 반영 여부는 아래 `git cherry`로 확인). 확인 방법: `START_HERE.md` ‘지금 상태’가 2026-12-22이면 된다.
+   - 2026-12-07 기준 모든 작업이 `main`에 들어 있다(마지막은 [PR #37](https://github.com/Jinseok2419342/Capstone-team-project/pull/37): 심사 일정·게재료 안내와 이 파일 정리. 그 앞 [PR #36](https://github.com/Jinseok2419342/Capstone-team-project/pull/36): 회비 납부·KCI 유사도 검사·온라인 투고 완료. 그 앞 [PR #35](https://github.com/Jinseok2419342/Capstone-team-project/pull/35): 권기원 회원 여부 기록. 그 앞 [PR #34](https://github.com/Jinseok2419342/Capstone-team-project/pull/34)가 회원가입 완료 기록과 ‘다음 세션은 회비 납부부터’ 안내. 그 앞 [PR #32](https://github.com/Jinseok2419342/Capstone-team-project/pull/32)가 교수님 답·사진, [PR #33](https://github.com/Jinseok2419342/Capstone-team-project/pull/33)이 이 파일 다듬기). 12/22 작업(심사 수정본·제출 기록)은 브랜치 `claude/sharp-brahmagupta-550x7z`에서 했다. **`START_HERE.md` ‘지금 상태’가 2026-12-22이면 `main`에 반영된 것이다.** 2026-12-07로 나오면 아직 반영 전이니 `git checkout`으로 그 브랜치를 보고 이어 간다.
    - 다른 `origin/claude/…` 브랜치에 `main`에 없는 커밋이 있는지는 **`git cherry origin/main origin/<브랜치>`**로 본다. `+`로 시작하는 줄이 `main`에 없는 커밋이다(rebase로 머지돼 해시가 달라도 내용이 같으면 `-`로 나온다). `git diff --stat origin/main <브랜치>`는 `main`이 앞서 있는 차이까지 보여 주므로 판단에 쓰지 않는다. 12/7 기준 남아 있는 브랜치(`busy-goodall-j5thdf`, `busy-goodall-j5thdf-main`, `gracious-ramanujan-bfolt8`, `gracious-fermat-mt1p09`, `…-main`, `…-main2`, `…-main3`, `gracious-thompson-oi88xh`, `gracious-thompson-oi88xh-main`, `gracious-thompson-oi88xh-main2`, `gracious-thompson-oi88xh-main3`, `sweet-turing-tblxbb`, `sweet-turing-tblxbb-main`)는 모두 반영이 끝나 `+`가 0개다. 무시한다. `+`가 있으면 사용자에게 알리고 `main` 반영 여부를 묻는다.
 2. **사용자가 고른 작업을 확인한다.**
    - 작업을 말했으면 3절 표의 ‘먼저 읽을 것 → 첫 행동’대로 바로 시작한다.
@@ -116,7 +116,7 @@
 - **중복 투고 금지:** JDCS와 JPEE에 동시에 내지 않는다. 사용자가 두 곳 모두 내려 하면 먼저 이 점을 알린다.
 
 **실험 결과 해석의 경계**
-- 본 실험(손 기록)은 계획 300회, 실제 시도 280회다(줄이어폰은 등록되지 않아 이동·제거 20회는 시도 불가). 성공률 분모는 줄이어폰 제외 270회다.
+- 본 실험(손 기록)은 계획 300회, 실제 시도 280회다(줄이어폰은 등록되지 않아 이동·제거 20회는 시도 불가). 전체 성공률의 분모는 280회(87.1%)이고, 90.4%는 줄이어폰을 뺀 9종 270회 기준이라고 함께 밝힌다.
 - 처리 시간, 처리 속도, AI 호출 수는 본 실험 전 **보조 구간**(도우미 38회, 약 43분)의 Pi 기록에서 계산했다. 도우미의 자동 판정(57.9%)과 `paper_tables.md`는 쓰지 않는다(앞 시도의 늦은 처리와 재배치가 판정에 섞였기 때문).
 - 무변화(손·조명·그림자)는 횟수를 세지 않았다. 따라서 ‘관찰한 범위에서 잘못된 기록 없음’까지만 쓴다. 무인 1시간은 0건이다.
 - 자동화 테스트 통과는 소프트웨어 회귀 검사일 뿐이며 현장 인식 정확도가 아니다.
