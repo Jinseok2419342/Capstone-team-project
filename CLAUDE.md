@@ -39,7 +39,7 @@
 
 **앞으로 할 일 — 다음 세션의 목표(12/22 갱신, 사용자용 표는 `START_HERE.md` ‘앞으로 할 일’):**
 1. **(다음 세션 첫 작업) 1차 심사 수정본 완성 — 기한 2027-01-21(메일에 적힌 날짜, 연장은 10만 원).**
-   - **Pi 재설치(12/22 사용자 결정, 진행 중):** [`docs/guides/FRESH_SD_START.md`](docs/guides/FRESH_SD_START.md)대로 처음부터 설치한다. 어디까지 했는지 사용자에게 묻는다. 외부 시연이 아니므로 **노트북 핫스팟이 아니라 집 2.4GHz 와이파이**를 쓴다. 설치 파일은 Pi가 GitHub 작업 브랜치에서 직접 받는다(사용자가 채팅의 `tar.gz`를 내려받지 못했다). `main`에 반영한 뒤에는 그 주소의 브랜치 이름을 `main`으로 바꾼다. **이 문서는 꼭 필요한 것만 짧게 둔다(사용자 요청).** `requirements-pi.txt`는 9/22 설치 버전으로 고정했다(앱 코드는 그대로). `check-system.sh` 출력의 OS·OpenCV 버전이 원고 표 4(10/25 값, 바꾸지 않음)와 다르면 추가 측정의 조건으로 따로 적는다.
+   - **Pi 재설치: 설치·점검 통과(12/22 15:34).** [`docs/guides/FRESH_SD_START.md`](docs/guides/FRESH_SD_START.md)대로 했고, 버전은 측정 안내 문서에 적었다. 다음은 상태 측정이다. 외부 시연이 아니므로 **노트북 핫스팟이 아니라 집 2.4GHz 와이파이**를 쓴다. 설치 파일은 Pi가 GitHub 작업 브랜치에서 직접 받는다(사용자가 채팅의 `tar.gz`를 내려받지 못했다). `main`에 반영한 뒤에는 그 주소의 브랜치 이름을 `main`으로 바꾼다. **이 문서는 꼭 필요한 것만 짧게 둔다(사용자 요청).** `requirements-pi.txt`는 9/22 설치 버전으로 고정했다(앱 코드는 그대로). `check-system.sh` 출력의 OS·OpenCV 버전이 원고 표 4(10/25 값, 바꾸지 않음)와 다르면 추가 측정의 조건으로 따로 적는다.
    - **Pi 상태 측정:** 재설치 뒤 사용자가 [`PI_RESOURCE_MEASUREMENT.md`](docs/paper/jpee/revision/PI_RESOURCE_MEASUREMENT.md)대로 재고 출력을 붙여 주면, 그 문서 끝의 ‘논문에 쓸 때’ 목록대로 원고(V-B, VI-E와 새 표, 한계, 결론)와 응답서를 채운다. 10/25와 다른 날의 추가 측정임을 밝힌다.
    - **응답서 작업:** 사용자에게 `jpee-review-private.zip`을 받아 저장소 맨 위에 풀면 제자리에 들어간다(git이 무시하도록 `.gitignore`에 넣어 두었다). 고친 뒤에는 새 zip으로 묶어 사용자에게 다시 보낸다. 커밋 메시지와 문서에도 의견 내용을 옮겨 적지 않는다.
    - **빌드:** `python docs/paper/jpee/build_jpee_docx.py`, `python docs/paper/jpee/revision/build_reply_letter.py`(`open_items`가 0이어야 제출 가능) → 렌더링 확인 → 미리보기 PDF 교체. 표를 더하면 응답서의 표 번호도 맞춘다.

@@ -18,7 +18,7 @@
 5. 50분이 지나면 아래를 실행하고, **나온 글자를 전부 복사해 Claude에게 준다.** 방 온도를 알면 함께 적는다.
 
    ```bash
-   bash /opt/refound/scripts/experiments/measure.sh report
+   bash /opt/refound/scripts/experiments/measure.sh report; uname -r
    ```
 
 6. 끝나면 `sudo shutdown -h now`로 끈다. 원본은 Pi의 `~/pi-measure`에 남는다.
@@ -27,6 +27,7 @@
 
 ## 논문에 쓸 때 (Claude용)
 
+- **재설치 확인(2026-12-22 15:34 KST, 사용자가 붙여 준 `check-system.sh` 출력):** 점검 통과. Debian 13 (trixie) aarch64, Python 3.13.5, NumPy 2.2.4, OpenCV 4.10.0, Picamera2 0.3.39, FastAPI 0.141.1, Gemini 3.5 Flash-Lite, 카메라 연결됨. 10/25와 다른 것은 Picamera2(0.3.37 → 0.3.39)이고 커널은 측정 출력의 `uname -r`로 확인한다. 점검 때의 온도 46.7 ℃·메모리 값은 한 번 본 값이라 논문에 쓰지 않는다.
 - 측정한 날짜, 10/25와 같은 장치·앱·설정이지만 OS를 새로 설치했다는 점(`check-system.sh` 출력의 버전을 표 4와 비교해 다르면 적는다), 냉각은 케이스만이라는 점, 네트워크는 집 2.4GHz 와이파이였다는 점(10/25는 노트북 핫스팟), 대기 30분과 물품 조작 20분 구간을 함께 적는다. 10/25 성공률 실험과 다른 날의 추가 측정임을 밝힌다.
 - 표로 넣을 값: 전체 CPU 사용률, 앱 프로세스 CPU, 앱 메모리(RSS), 전체 메모리 사용량, SoC 온도(평균·최대), 스로틀링 여부(`get_throttled`).
 - 고칠 곳: 원고 V-B(측정 방법), VI-E(결과 문단과 새 표), VI-G 한계 셋째의 “CPU 사용률과 온도를 기록하지 못하였고”, VII 마지막 문단의 ‘장치 온도’, 응답서(사용자에게 받음), `RESULTS_2026-10-25.md`가 아닌 별도 결과 문서, `MANUSCRIPT_NUMBERS.md`.
