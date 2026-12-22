@@ -16,9 +16,9 @@ Raspberry Pi 4와 카메라로 분실물의 등록·이동·회수를 감지하�
 
 | 파일 | 언제 내나 | 상태 |
 |---|---|---|
-| [심사용 워드](docs/paper/REFOUND_JPEE_MANUSCRIPT.docx) ([미리보기 PDF](docs/paper/jpee/REFOUND_JPEE_PREVIEW.pdf)) | 1/21까지 | 수정본 21쪽. 완성, 제출 전 |
+| [심사용 워드, 고친 곳 빨간색](docs/paper/jpee/submitted/REFOUND_JPEE_REVISION_REVIEW_RED.docx) ([미리보기 PDF](docs/paper/jpee/REFOUND_JPEE_PREVIEW.pdf)는 검은색) | 1/21까지 | 수정본 21쪽. 완성, 제출 전 |
 | 응답서 워드(저장소에 없음. `jpee-review-private.zip` 안에 있음) | 위 파일과 함께 | 4쪽. 완성, 제출 전 |
-| [저자 정보 포함본 워드](docs/paper/jpee/submitted/REFOUND_JPEE_REVISION_WITH_AUTHORS.docx) | 제출 화면이 요구할 때만 | 22쪽. 12/7의 ‘추가 파일’과 같은 종류 |
+| [저자 정보 포함본 워드, 고친 곳 빨간색](docs/paper/jpee/submitted/REFOUND_JPEE_REVISION_WITH_AUTHORS_RED.docx) | 위 파일과 함께(‘추가 파일’ 칸, 필수) | 22쪽. 12/7의 ‘추가 파일’과 같은 종류 |
 | [최종본 워드](docs/paper/REFOUND_JPEE_MANUSCRIPT_FINAL.docx) ([미리보기 PDF](docs/paper/jpee/REFOUND_JPEE_FINAL_PREVIEW.pdf)) | 게재가 확정된 뒤 | 저자 정보 포함. 아래 노란 칸 2개만 남음 |
 
 ## 앞으로 할 일
