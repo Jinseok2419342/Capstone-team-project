@@ -34,7 +34,7 @@ ssh refound@refound-pi.local
 2번 창에 그대로 붙여 넣습니다. `Installation complete`가 나올 때까지 기다립니다.
 
 ```bash
-sudo mkdir -p /opt/refound && curl -fL https://github.com/Jinseok2419342/Capstone-team-project/archive/refs/heads/claude/sharp-brahmagupta-550x7z.tar.gz | sudo tar -xz --no-same-owner --strip-components=1 --exclude='*/docs' --exclude='*/tests' -C /opt/refound && sudo bash /opt/refound/scripts/raspberry-pi/install.sh
+sudo mkdir -p /opt/refound && curl -fL https://github.com/Jinseok2419342/Capstone-team-project/archive/refs/heads/main.tar.gz | sudo tar -xz --no-same-owner --strip-components=1 --exclude='*/docs' --exclude='*/tests' -C /opt/refound && sudo bash /opt/refound/scripts/raspberry-pi/install.sh
 ```
 
 ## 4. Gemini 키 넣기
